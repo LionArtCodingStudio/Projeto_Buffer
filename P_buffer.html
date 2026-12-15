@@ -345,7 +345,7 @@
     <button type="button" data-aba="operacao" class="ativo">1. Buffer</button>
     <button type="button" data-aba="direcionamento">2. Direcionar</button>
     <button type="button" data-aba="soltas">3. Totes Soltas</button>
-    <button type="button" data-aba="qrcode">4. QR / Perdido</button>
+    <button type="button" data-aba="qrcode">4. QR Code</button>
     <button type="button" data-aba="consulta">5. Consultas</button>
     <button type="button" data-aba="config">6. Config</button>
   </nav>
@@ -370,12 +370,12 @@
       <div class="resumo-topo">
         <div>
           <h2 style="margin-bottom:2px">Pallets por Horário (ETD)</h2>
-          <span style="font-size:13px;color:var(--sub)">Contagem de pallets consolidados e movimentados</span>
+          <span style="font-size:13px;color:var(--sub)">Contagem de pallets atualmente no Buffer</span>
         </div>
         <div class="resumo-topo" style="margin-bottom:0">
           <button type="button" class="btn peq" onclick="sincronizarTudo(true)">Atualizar Grid</button>
           <div class="kpi-total">
-            <span>Total de Pallets</span>
+            <span>Total no Buffer</span>
             <b id="totalPallets">0</b>
           </div>
         </div>
@@ -394,7 +394,7 @@
         <div><span class="tag azul">Caixas: <span id="lblQtd">0</span></span></div>
       </div>
 
-      <input type="text" id="inputTote" class="scan-input" enterkeyhint="done" placeholder="Bipe a caixa (Tote) para este horário..." autocomplete="off">
+      <input type="text" id="inputTote" class="scan-input rf-scan" inputmode="none" enterkeyhint="done" placeholder="Pronto para bipar (toque aqui para digitar manual)..." autocomplete="off">
 
       <div class="table-wrap" style="max-height:240px;overflow-y:auto;margin-bottom:12px">
         <table style="min-width:300px">
@@ -419,7 +419,7 @@
         Bipe ou cole o código de um <b>QR Code vazio</b> para atrelar todas as caixas bipadas a este pallet. Se o Grid estiver sem conexão, fica salvo no aparelho e sobe automaticamente quando conectar.
       </p>
       <div class="linha" style="margin-bottom:10px">
-        <input type="text" id="inputQrFechar" enterkeyhint="done" placeholder="Bipe ou cole o QR Code vazio..." autocomplete="off">
+        <input type="text" id="inputQrFechar" class="rf-scan" inputmode="none" enterkeyhint="done" placeholder="Bipe ou toque para digitar o QR Code vazio..." autocomplete="off">
         <button type="button" class="btn vd" onclick="confirmarFechamento()">Confirmar Vínculo</button>
       </div>
       <button type="button" class="btn cz peq" onclick="voltarBipagem()">← Voltar para bipagem</button>
@@ -431,12 +431,38 @@
     <div class="card">
       <h2>Direcionar Pallet do Buffer (Infeed / PMO)</h2>
       <p style="font-size:14px;color:var(--sub);margin:0 0 12px 0">
-        Selecione o local de destino e bipe (ou cole e clique em Direcionar) o <b>QR Code</b> do pallet.
+        Selecione o local de destino e bipe (ou clique em Direcionar na lista abaixo) o <b>QR Code</b> do pallet.
       </p>
       <div class="grid-opcoes" id="gridDestinos"></div>
       <div class="linha">
-        <input type="text" id="inputQrDirecionar" enterkeyhint="done" placeholder="Bipe ou cole o QR Code do pallet..." autocomplete="off">
+        <input type="text" id="inputQrDirecionar" class="rf-scan" inputmode="none" enterkeyhint="done" placeholder="Bipe ou toque para digitar o QR Code do pallet..." autocomplete="off">
         <button type="button" class="btn vd" onclick="confirmarDirecionamento()">Direcionar Pallet</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="resumo-topo">
+        <h2 style="margin:0">Pallets Ainda no Buffer</h2>
+        <span class="tag buffer" id="lblQtdNoBufferDir">0 no buffer</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>QR Code</th><th>ETD</th><th>Caixas</th><th>Criado em</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="tbPalletsBufferDir"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ocorrência: Pallet Não Registrado / Perdido</h2>
+      <p style="font-size:14px;color:var(--sub);margin:0 0 10px 0">
+        Registre caso alguém retire ou direcione um pallet sem avisar a equipe do Buffer.
+      </p>
+      <div class="linha">
+        <input type="text" id="inputQrPerdido" enterkeyhint="done" placeholder="Informe ou bipe o código do pallet / QR..." autocomplete="off">
+        <button type="button" class="btn vm" onclick="marcarPerdido()">Pallet Não Registrado / Perdido</button>
       </div>
     </div>
   </section>
@@ -458,7 +484,7 @@
         </select>
       </div>
 
-      <input type="text" id="inputToteSolta" class="scan-input" enterkeyhint="done" placeholder="Bipe ou digite a tote solta e pressione Enter..." autocomplete="off">
+      <input type="text" id="inputToteSolta" class="scan-input rf-scan" inputmode="none" enterkeyhint="done" placeholder="Bipe a tote solta (toque aqui para digitar manual)..." autocomplete="off">
 
       <div class="table-wrap">
         <table>
@@ -471,7 +497,7 @@
     </div>
   </section>
 
-  <!-- ABA 4: QR CODE VAZIO & PALLET PERDIDO -->
+  <!-- ABA 4: QR CODE VAZIO -->
   <section id="qrcode" class="aba">
     <div class="card">
       <h2>Gerar e Imprimir QR Codes Vazios</h2>
@@ -489,17 +515,6 @@
       </div>
       <p id="etqInfo" style="font-size:13px;color:var(--sub);margin:8px 0 0"></p>
       <div id="areaImpressao" class="grid-etiquetas"></div>
-    </div>
-
-    <div class="card">
-      <h2>Ocorrência: Pallet Não Registrado / Perdido</h2>
-      <p style="font-size:14px;color:var(--sub);margin:0 0 10px 0">
-        Registre caso alguém retire ou direcione um pallet sem avisar a equipe do Buffer.
-      </p>
-      <div class="linha">
-        <input type="text" id="inputQrPerdido" enterkeyhint="done" placeholder="Informe ou bipe o código do pallet / QR..." autocomplete="off">
-        <button type="button" class="btn vm" onclick="marcarPerdido()">Pallet Não Registrado / Perdido</button>
-      </div>
     </div>
 
     <div class="card">
@@ -559,6 +574,44 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 };
 const lerJson = (k, def) => { try { return JSON.parse(store.get(k)) || def; } catch (e) { return def; } };
+
+/* ---------- Controle de Foco RF sem Teclado Virtual ---------- */
+function focarSemTeclado(el) {
+  if (!el) return;
+  el.setAttribute('inputmode', 'none');
+  el.focus({ preventScroll: true });
+}
+
+document.querySelectorAll('.rf-scan').forEach(el => {
+  el.addEventListener('pointerdown', () => {
+    el.setAttribute('inputmode', 'text');
+  });
+  el.addEventListener('blur', () => {
+    el.setAttribute('inputmode', 'none');
+  });
+});
+
+document.addEventListener('keydown', e => {
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.ctrlKey || e.altKey || e.metaKey || e.key.length !== 1) return;
+
+  let alvo = null;
+  if ($('#operacao').classList.contains('ativa')) {
+    if (!$('#secFechamento').classList.contains('hidden')) alvo = $('#inputQrFechar');
+    else if (!$('#secBipagem').classList.contains('hidden')) alvo = $('#inputTote');
+  } else if ($('#direcionamento').classList.contains('ativa')) {
+    alvo = $('#inputQrDirecionar');
+  } else if ($('#soltas').classList.contains('ativa')) {
+    alvo = $('#inputToteSolta');
+  }
+
+  if (alvo) {
+    focarSemTeclado(alvo);
+    alvo.value += e.key;
+    e.preventDefault();
+  }
+});
 
 /* ---------- Gerador de QR Code (byte mode, ECC M, versões 1-3) ---------- */
 const QR = (() => {
@@ -740,6 +793,7 @@ function montarBancos() {
 
 function renderTudo() {
   renderContagem();
+  renderDirecionamento();
   renderQRs();
   renderSoltas();
   if ($('#consulta').classList.contains('ativa')) executarConsulta();
@@ -809,7 +863,7 @@ async function sincronizarPalletsPendentes(mostrarAviso = true) {
   if (enviados) gridConectado = true;
   montarBancos();
   salvarLocal();
-  renderContagem();
+  renderTudo();
 
   if (conflitos.length) {
     msg('erro', `QR já usado por outro pallet no Grid. Registro do aparelho descartado: ${conflitos.join(', ')}.`);
@@ -883,8 +937,8 @@ document.querySelectorAll('nav button').forEach(b => b.addEventListener('click',
   document.querySelectorAll('.aba').forEach(s => s.classList.toggle('ativa', s.id === b.dataset.aba));
   const aba = b.dataset.aba;
   if (aba === 'operacao') { renderOperacao(); sincronizarPalletsPendentes(false); }
-  if (aba === 'direcionamento') renderDestinos();
-  if (aba === 'soltas') renderSoltas();
+  if (aba === 'direcionamento') { renderDirecionamento(); setTimeout(() => focarSemTeclado($('#inputQrDirecionar')), 40); }
+  if (aba === 'soltas') { renderSoltas(); setTimeout(() => focarSemTeclado($('#inputToteSolta')), 40); }
   if (aba === 'qrcode') renderQRs();
   if (aba === 'consulta') executarConsulta();
   if (aba === 'config') preencherCfg();
@@ -892,8 +946,8 @@ document.querySelectorAll('nav button').forEach(b => b.addEventListener('click',
 
 /* ---------- ABA 1: BUFFER ---------- */
 function renderContagem() {
-   // Só conta pallets que ainda estão no buffer (direcionados saem do card)
-  const noBuffer = bancoPallets.filter(p => p.status !== 'DIRECIONADO');
+  // Conta apenas pallets que estão efetivamente NO BUFFER (exclui DIRECIONADO e NÃO REGISTRADO / PERDIDO)
+  const noBuffer = bancoPallets.filter(p => p.status === 'NO BUFFER');
 
   $('#totalPallets').textContent = noBuffer.length;
   $('#gridContagem').innerHTML = HORARIOS.map(h => {
@@ -915,7 +969,8 @@ function renderHorarios() {
       consolidacao = { etd: h, emBipagem: true, totes: [] };
       salvarLocal();
       renderOperacao();
-      setTimeout(() => $('#inputTote').focus(), 40);
+      focarSemTeclado($('#inputTote'));
+      setTimeout(() => focarSemTeclado($('#inputTote')), 40);
     };
     g.appendChild(b);
   });
@@ -926,6 +981,7 @@ $('#inputTote').addEventListener('keydown', e => {
   e.preventDefault();
   const code = e.target.value.trim().toUpperCase();
   e.target.value = '';
+  focarSemTeclado(e.target);
   if (!code) return;
 
   if (consolidacao.totes.includes(code)) {
@@ -949,6 +1005,7 @@ function removerTote(code) {
   consolidacao.totes = consolidacao.totes.filter(t => t !== code);
   salvarLocal();
   renderTotes();
+  focarSemTeclado($('#inputTote'));
 }
 
 function cancelarConsolidacao() {
@@ -968,12 +1025,14 @@ function abrirFechamento() {
   $('#secBipagem').classList.add('hidden');
   $('#secFechamento').classList.remove('hidden');
   $('#inputQrFechar').value = '';
-  setTimeout(() => $('#inputQrFechar').focus(), 40);
+  focarSemTeclado($('#inputQrFechar'));
+  setTimeout(() => focarSemTeclado($('#inputQrFechar')), 40);
 }
 
 function voltarBipagem() {
   $('#secFechamento').classList.add('hidden');
   $('#secBipagem').classList.remove('hidden');
+  focarSemTeclado($('#inputTote'));
 }
 
 async function confirmarFechamento() {
@@ -981,10 +1040,11 @@ async function confirmarFechamento() {
   const inp = $('#inputQrFechar');
   const qr = inp.value.trim().toUpperCase();
   inp.value = '';
-  if (!qr) { bip(false); return msg('erro', 'Informe ou bipe o QR Code vazio.'); }
+  if (!qr) { bip(false); focarSemTeclado(inp); return msg('erro', 'Informe ou bipe o QR Code vazio.'); }
 
   if (bancoPallets.some(p => p.qrCode === qr)) {
     bip(false);
+    focarSemTeclado(inp);
     return msg('erro', `O QR Code ${qr} já está ocupado por outro pallet.`);
   }
 
@@ -1009,6 +1069,7 @@ async function confirmarFechamento() {
     gridConectado = true;
     salvarLocal();
     renderOperacao();
+    renderDirecionamento();
     renderQRs();
     bip(true);
     msg('ok', `Pallet ${qr} salvo no Grid (${itemPallet.totes.length} caixa(s) • ETD ${itemPallet.etd}).`);
@@ -1026,6 +1087,7 @@ async function confirmarFechamento() {
     montarBancos();
     salvarLocal();
     renderOperacao();
+    renderDirecionamento();
     bip(true);
     msg('info', `Sem conexão com o Grid: pallet ${qr} salvo no aparelho e será enviado quando conectar.`);
   } finally {
@@ -1058,6 +1120,7 @@ function renderOperacao() {
   if (consolidacao.emBipagem) {
     $('#lblEtd').textContent = consolidacao.etd;
     renderTotes();
+    setTimeout(() => focarSemTeclado($('#inputTote')), 40);
   }
 }
 
@@ -1070,9 +1133,55 @@ function renderDestinos() {
     b.type = 'button';
     b.className = 'btn-opcao' + (destinoSel === d ? ' selecionado' : '');
     b.textContent = d;
-    b.onclick = () => { destinoSel = d; salvarLocal(); renderDestinos(); };
+    b.onclick = () => {
+      destinoSel = d;
+      salvarLocal();
+      renderDestinos();
+      focarSemTeclado($('#inputQrDirecionar'));
+    };
     g.appendChild(b);
   });
+}
+
+function renderPalletsBufferDirecionar() {
+  const noBuffer = bancoPallets.filter(p => p.status === 'NO BUFFER');
+  const lbl = $('#lblQtdNoBufferDir');
+  if (lbl) lbl.textContent = `${noBuffer.length} no buffer`;
+  const tb = $('#tbPalletsBufferDir');
+  if (!tb) return;
+
+  tb.innerHTML = noBuffer.length
+    ? noBuffer.map(p => {
+        const pendTag = p.pendenteSync ? ' <span class="tag buffer" style="font-size:10px">LOCAL</span>' : '';
+        return `<tr>
+          <td style="font-family:monospace"><b>${esc(p.qrCode)}</b>${pendTag}</td>
+          <td><b>${esc(p.etd)}</b></td>
+          <td><span class="tag azul">${p.totes.length} cx</span></td>
+          <td>${esc(p.criadoEm || '-')}</td>
+          <td>
+            <div class="linha" style="gap:6px">
+              <button type="button" class="btn vd peq" onclick="direcionarRapido('${esc(p.qrCode)}')">Direcionar</button>
+              <button type="button" class="btn vm peq" onclick="marcarPerdido('${esc(p.qrCode)}')">Perdido</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('')
+    : '<tr><td colspan="5" class="vazio-txt">Nenhum pallet aguardando no Buffer.</td></tr>';
+}
+
+function renderDirecionamento() {
+  renderDestinos();
+  renderPalletsBufferDirecionar();
+}
+
+function direcionarRapido(qr) {
+  $('#inputQrDirecionar').value = qr;
+  if (!destinoSel) {
+    bip(false);
+    focarSemTeclado($('#inputQrDirecionar'));
+    return msg('info', `Pallet ${qr} selecionado. Agora escolha o destino acima e clique em Direcionar Pallet.`);
+  }
+  confirmarDirecionamento();
 }
 
 async function confirmarDirecionamento() {
@@ -1080,6 +1189,7 @@ async function confirmarDirecionamento() {
   const inp = $('#inputQrDirecionar');
   const qr = inp.value.trim().toUpperCase();
   inp.value = '';
+  focarSemTeclado(inp);
   if (!qr) { bip(false); return msg('erro', 'Informe ou bipe o QR Code do pallet.'); }
   if (!destinoSel) { bip(false); return msg('erro', 'Selecione o destino (Infeed ou PMO) primeiro.'); }
 
@@ -1108,8 +1218,7 @@ async function confirmarDirecionamento() {
       gridConectado = true;
     }
     atualizarPillSync();
-    renderContagem();
-    renderQRs();
+    renderTudo();
     bip(true);
     msg('ok', `Pallet ${qr} direcionado para ${destinoSel}.`);
   } catch (e) {
@@ -1140,6 +1249,7 @@ function renderSoltas() {
       $('#inputDestinoSoltaCustom').value = '';
       salvarLocal();
       renderSoltas();
+      focarSemTeclado($('#inputToteSolta'));
     };
     g.appendChild(b);
   });
@@ -1172,6 +1282,7 @@ $('#inputToteSolta').addEventListener('keydown', async e => {
   e.preventDefault();
   const tote = e.target.value.trim().toUpperCase();
   e.target.value = '';
+  focarSemTeclado(e.target);
   if (!tote) return;
 
   const destino = obterDestinoSoltaAtivo();
@@ -1257,11 +1368,12 @@ async function apagarTodosVazios() {
   }
 }
 
-async function marcarPerdido() {
+async function marcarPerdido(qrDireto) {
   const inp = $('#inputQrPerdido');
-  const qr = inp.value.trim().toUpperCase();
-  inp.value = '';
+  const qr = (qrDireto || inp.value).trim().toUpperCase();
+  if (!qrDireto) inp.value = '';
   if (!qr) { bip(false); return msg('erro', 'Informe ou bipe o código do pallet/QR.'); }
+  if (qrDireto && !confirm(`Marcar pallet ${qr} como NÃO REGISTRADO / PERDIDO?`)) return;
 
   const agora = agoraBR();
   try {
@@ -1274,8 +1386,7 @@ async function marcarPerdido() {
     await gravar(patch);
     gridConectado = true;
     atualizarPillSync();
-    renderContagem();
-    renderQRs();
+    renderTudo();
     bip(false);
     msg('erro', `Pallet ${qr} marcado como NÃO REGISTRADO / PERDIDO.`);
   } catch (e) {
@@ -1363,7 +1474,7 @@ function executarConsulta() {
   const cards = [];
 
   bancoPallets.forEach(p => {
-    const matchPallet = !termo || p.qrCode.includes(termo) || p.destino.includes(termo) || p.etd.includes(termo);
+    const matchPallet = !termo || p.qrCode.includes(termo) || p.destino.includes(termo) || p.etd.includes(termo) || p.status.includes(termo);
     const matchTotes = p.totes.filter(t => t === termo || t.slice(-3) === termo || t.includes(termo));
     if (matchPallet || matchTotes.length) {
       const totesExibir = termo && !matchPallet ? matchTotes : p.totes;
