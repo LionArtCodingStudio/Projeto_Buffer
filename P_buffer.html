@@ -54,6 +54,9 @@
     align-items: center;
     gap: 10px;
   }
+  .titulo-card { flex-wrap: wrap; }
+  #btnTelaCheia { white-space: nowrap; }
+  html:fullscreen, html:-webkit-full-screen { overflow-y: auto; background: var(--cz); }
   .titulo-card h1 { margin: 0; font-size: 17px; color: var(--tx); }
   .pill-sync {
     font-size: 11px;
@@ -168,6 +171,7 @@
     background: var(--az);
   }
   .btn:hover { background: var(--az-hv); }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
   .btn.vd { background: var(--vd); }
   .btn.vm { background: var(--vm); }
   .btn.cz { background: #888; }
@@ -194,6 +198,7 @@
   .btn-opcao:hover { border-color: var(--az); background: #f0f6ff; }
   .btn-opcao.selecionado { background: var(--az); color: #fff; border-color: var(--az); }
   .btn-opcao.proximo-etd { border: 2px solid var(--az); box-shadow: 0 0 0 2px rgba(52,131,250,.15); }
+  .btn-opcao small { display: block; font-size: 11px; font-weight: normal; opacity: .85; margin-top: 2px; }
 
   .linha { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .linha input[type="text"], .linha input[type="url"] { flex: 1 1 200px; }
@@ -220,6 +225,11 @@
   }
   .kpi-total span { display: block; font-size: 11px; color: var(--sub); text-transform: uppercase; font-weight: bold; }
   .kpi-total b { font-size: 24px; color: var(--az); }
+  .kpi-perdido { border-left-color: var(--vm); }
+  .kpi-perdido b { color: var(--vm); }
+  .dica-bipagem { margin: 4px 0 10px; font-size: 12px; color: var(--sub); }
+  #tbPalletsPerdidos td:nth-child(3) { min-width: 150px; overflow-wrap: anywhere; }
+  #direcionamento .table-wrap th { position: sticky; top: 0; z-index: 1; }
 
   .grid-contagem {
     display: grid;
@@ -278,9 +288,21 @@
   .etq-cont { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center;
               gap: 3mm; padding: 3mm; color: #000; font-family: Arial, Helvetica, sans-serif; text-align: center; }
   .etq-cont svg { display: block; width: 100%; height: 100%; }
-  .etq-txt { display: flex; flex-direction: column; align-items: center; gap: 1mm; }
+  .etq-txt { display: flex; flex-direction: column; align-items: center; gap: 1.5mm; }
   .etq-txt b { font-family: monospace; white-space: nowrap; line-height: 1; }
-  .etq-txt small { color: #000; white-space: nowrap; }
+  .etq-txt small { color: #000; white-space: nowrap; font-weight: bold; }
+  .etq-etd {
+    background: #000;
+    color: #fff;
+    font-family: monospace;
+    font-weight: bold;
+    line-height: 1;
+    padding: 1.5mm 3mm;
+    border-radius: 2mm;
+    white-space: nowrap;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   #print { display: none; }
 
   .res-card {
@@ -315,7 +337,7 @@
   }
 </style>
 <style id="pageStyle"></style>
-</head>
+<script>(function(){function _ok(r,onOk){return r.json().then(function(b){if(!r.ok)throw b;onOk(b);return b;});}window.GRID=window.GRID||{};window.GRID.docId="01M9H9F1XH4TT68ZT4H6ZW3AMH";window.GRID._stateUpdatedAt='';window.GRID._stateUpdatedAtByName=window.GRID._stateUpdatedAtByName||{};window.GRID.states={get:function(name){var n=String(name||'').trim();if(!n)return Promise.reject({error:'validation_error',detail:'state name is required'});return fetch('/api/v1/documents/'+"01M9H9F1XH4TT68ZT4H6ZW3AMH"+'/states/'+encodeURIComponent(n)).then(function(r){return _ok(r,function(b){window.GRID._stateUpdatedAtByName[n]=b.updated_at||'';});});},set:function(name,data,ifUpdatedAt){var n=String(name||'').trim();if(!n)return Promise.reject({error:'validation_error',detail:'state name is required'});return fetch('/api/v1/documents/'+"01M9H9F1XH4TT68ZT4H6ZW3AMH"+'/states/'+encodeURIComponent(n),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:data,if_updated_at:(typeof ifUpdatedAt==='string'?ifUpdatedAt:(window.GRID._stateUpdatedAtByName[n]||''))})}).then(function(r){return _ok(r,function(b){window.GRID._stateUpdatedAtByName[n]=b.updated_at||'';});});},patch:function(name,patchData,ifUpdatedAt){var n=String(name||'').trim();if(!n)return Promise.reject({error:'validation_error',detail:'state name is required'});return fetch('/api/v1/documents/'+"01M9H9F1XH4TT68ZT4H6ZW3AMH"+'/states/'+encodeURIComponent(n),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({patch:patchData,if_updated_at:(typeof ifUpdatedAt==='string'?ifUpdatedAt:(window.GRID._stateUpdatedAtByName[n]||''))})}).then(function(r){return _ok(r,function(b){window.GRID._stateUpdatedAtByName[n]=b.updated_at||'';});});}};window.GRID.state={get:function(){return fetch('/api/v1/documents/'+"01M9H9F1XH4TT68ZT4H6ZW3AMH"+'/state').then(function(r){return _ok(r,function(b){window.GRID._stateUpdatedAt=b.updated_at||'';});});},set:function(data,ifUpdatedAt){return fetch('/api/v1/documents/'+"01M9H9F1XH4TT68ZT4H6ZW3AMH"+'/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:data,if_updated_at:(typeof ifUpdatedAt==='string'?ifUpdatedAt:(window.GRID._stateUpdatedAt||''))})}).then(function(r){return _ok(r,function(b){window.GRID._stateUpdatedAt=b.updated_at||'';});});},patch:function(patchData,ifUpdatedAt){return fetch('/api/v1/documents/'+"01M9H9F1XH4TT68ZT4H6ZW3AMH"+'/state',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({patch:patchData,if_updated_at:(typeof ifUpdatedAt==='string'?ifUpdatedAt:(window.GRID._stateUpdatedAt||''))})}).then(function(r){return _ok(r,function(b){window.GRID._stateUpdatedAt=b.updated_at||'';});});}};}());</script></head>
 <body>
 
 <header>
@@ -323,6 +345,7 @@
     <div class="titulo-card">
       <h1>Buffer Pallets SP04</h1>
       <span id="pillSync" class="pill-sync">Grid</span>
+      <button type="button" id="btnTelaCheia" class="btn peq" aria-pressed="false">⛶ Tela cheia</button>
     </div>
     <div class="avisos-linha">
       <div id="boxProximoEtd" class="etd-box">
@@ -345,7 +368,7 @@
     <button type="button" data-aba="operacao" class="ativo">1. Buffer</button>
     <button type="button" data-aba="direcionamento">2. Direcionar</button>
     <button type="button" data-aba="soltas">3. Totes Soltas</button>
-    <button type="button" data-aba="qrcode">4. QR Code</button>
+    <button type="button" data-aba="qrcode">4. QR Codes</button>
     <button type="button" data-aba="consulta">5. Consultas</button>
     <button type="button" data-aba="config">6. Config</button>
   </nav>
@@ -370,21 +393,22 @@
       <div class="resumo-topo">
         <div>
           <h2 style="margin-bottom:2px">Pallets por Horário (ETD)</h2>
-          <span style="font-size:13px;color:var(--sub)">Contagem de pallets atualmente no Buffer</span>
+          <span style="font-size:13px;color:var(--sub)">Somente pallets aguardando no buffer (direcionados e perdidos não entram na contagem)</span>
         </div>
         <div class="resumo-topo" style="margin-bottom:0">
           <button type="button" class="btn peq" onclick="sincronizarTudo(true)">Atualizar Grid</button>
           <div class="kpi-total">
-            <span>Total no Buffer</span>
+            <span>Pallets no Buffer</span>
             <b id="totalPallets">0</b>
           </div>
         </div>
       </div>
       <div class="grid-contagem" id="gridContagem"></div>
+      <p style="font-size:13px;color:var(--sub);margin:10px 0 0">Pallets mistos no buffer: <b id="totalMistosBuffer">0</b> (já incluídos no total e no ETD correspondente).</p>
     </div>
 
     <div id="secEtd" class="card">
-      <h2>Consolidar Novo Pallet no Buffer — Selecione o Horário (ETD)</h2>
+      <h2>Consolidar Novo Pallet no Buffer — Selecione o Horário (ETD) ou Pallet Misto</h2>
       <div class="grid-opcoes" id="gridHorarios"></div>
     </div>
 
@@ -394,35 +418,61 @@
         <div><span class="tag azul">Caixas: <span id="lblQtd">0</span></span></div>
       </div>
 
-      <input type="text" id="inputTote" class="scan-input rf-scan" inputmode="none" enterkeyhint="done" placeholder="Pronto para bipar (toque aqui para digitar manual)..." autocomplete="off">
+      <div id="boxBipagemMista" class="hidden" style="margin-bottom:10px">
+        <label for="etdProximasTotes">ETD das próximas totes (opcional; permanece selecionado até trocar)</label>
+        <select id="etdProximasTotes" style="width:100%;margin-bottom:6px"></select>
+        <p class="dica-bipagem" id="resumoMisto"></p>
+      </div>
+      <input type="text" id="inputTote" inputmode="none" autocapitalize="off" spellcheck="false" class="scan-input" enterkeyhint="done" placeholder="Bipe a caixa (Tote) para este horário..." autocomplete="off">
+      <p class="dica-bipagem">Campo pronto para o coletor. Toque no campo para abrir o teclado.</p>
 
       <div class="table-wrap" style="max-height:240px;overflow-y:auto;margin-bottom:12px">
         <table style="min-width:300px">
-          <thead><tr><th>#</th><th>Tote / Caixa</th><th>Ação</th></tr></thead>
+          <thead><tr><th>#</th><th>Tote / Caixa</th><th id="thEtdTote" class="hidden">ETD (opcional)</th><th>Ação</th></tr></thead>
           <tbody id="tbTotes"></tbody>
         </table>
       </div>
 
       <div class="linha">
         <button type="button" class="btn vm" onclick="cancelarConsolidacao()">Cancelar / Trocar ETD</button>
-        <button type="button" class="btn vd" style="flex:1" onclick="abrirFechamento()">Fechar Pallet (Bipar QR Vazio)</button>
+        <button type="button" class="btn vd" style="flex:1" onclick="abrirFechamento()" id="btnAbrirFechamento">Fechar Pallet (Bipar QR do Horário)</button>
       </div>
     </div>
 
     <div id="secFechamento" class="card hidden">
-      <h2>Fechar Pallet no Buffer — Bipe o QR Code Vazio</h2>
+      <h2 id="tituloFechamento">Fechar Pallet no Buffer — Bipe o QR Code do Horário</h2>
       <div class="barra-status">
         <div>ETD: <b id="fechEtd"></b></div>
         <div><span class="tag azul"><span id="fechQtd">0</span> caixa(s)</span></div>
       </div>
-      <p style="font-size:14px;color:var(--sub);margin:0 0 10px 0">
-        Bipe ou cole o código de um <b>QR Code vazio</b> para atrelar todas as caixas bipadas a este pallet. Se o Grid estiver sem conexão, fica salvo no aparelho e sobe automaticamente quando conectar.
+      <p id="instrucaoFechamentoNormal" style="font-size:14px;color:var(--sub);margin:0 0 10px 0">
+        Bipe ou cole um <b>QR Code disponível do mesmo horário (ETD)</b> para atrelar todas as caixas bipadas a este pallet. Se o Grid estiver sem conexão, fica salvo no aparelho e sobe automaticamente quando conectar.
       </p>
+      <div id="boxFechamentoMisto" class="hidden" style="margin-bottom:12px">
+        <p id="sugestaoEtdMisto" style="font-size:14px;margin:0 0 8px"></p>
+        <div class="linha" style="margin-bottom:8px">
+          <button type="button" class="btn vd" id="btnConfirmarEtdMisto" onclick="confirmarEtdSugerido()">Confirmar ETD sugerido</button>
+          <button type="button" class="btn lr" onclick="definirEtdMisto(SEM_ETD)">Manter sem horário</button>
+        </div>
+        <label for="selectEtdFecharMisto">Ou confirme outro horário</label>
+        <div class="linha">
+          <select id="selectEtdFecharMisto" style="flex:1"></select>
+          <button type="button" class="btn" onclick="definirEtdMisto($('#selectEtdFecharMisto').value)">Confirmar horário</button>
+        </div>
+        <p id="lblConfirmacaoMisto" style="font-size:13px;font-weight:bold;margin:10px 0"></p>
+        <button type="button" class="btn vd" id="btnCriarQrMistoFechar" onclick="criarQrMistoEFechar()" disabled>Criar QR misto e fechar pallet</button>
+        <p class="dica-bipagem">Ou bipe um QR misto disponível com o mesmo ETD confirmado. QR sem horário pode ser usado quando a opção sem horário for confirmada.</p>
+      </div>
       <div class="linha" style="margin-bottom:10px">
-        <input type="text" id="inputQrFechar" class="rf-scan" inputmode="none" enterkeyhint="done" placeholder="Bipe ou toque para digitar o QR Code vazio..." autocomplete="off">
-        <button type="button" class="btn vd" onclick="confirmarFechamento()">Confirmar Vínculo</button>
+        <input type="text" id="inputQrFechar" inputmode="none" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Bipe ou cole o QR Code do horário..." autocomplete="off">
+        <button type="button" class="btn vd" onclick="confirmarFechamento()" id="btnConfirmarVinculo">Confirmar Vínculo</button>
       </div>
       <button type="button" class="btn cz peq" onclick="voltarBipagem()">← Voltar para bipagem</button>
+    </div>
+    <div id="boxUltimoQrMisto" class="card hidden">
+      <h2>Último QR misto criado nesta sessão</h2>
+      <div class="linha"><b id="lblUltimoQrMisto"></b><button type="button" class="btn vd" onclick="imprimirUltimoQrMisto()">Imprimir etiqueta</button></div>
+      <div id="previewUltimoQrMisto" class="grid-etiquetas"></div>
     </div>
   </section>
 
@@ -431,26 +481,32 @@
     <div class="card">
       <h2>Direcionar Pallet do Buffer (Infeed / PMO)</h2>
       <p style="font-size:14px;color:var(--sub);margin:0 0 12px 0">
-        Selecione o local de destino e bipe (ou clique em Direcionar na lista abaixo) o <b>QR Code</b> do pallet.
+        Selecione o local de destino e bipe (ou cole e clique em Direcionar) o <b>QR Code</b> do pallet.
       </p>
       <div class="grid-opcoes" id="gridDestinos"></div>
       <div class="linha">
-        <input type="text" id="inputQrDirecionar" class="rf-scan" inputmode="none" enterkeyhint="done" placeholder="Bipe ou toque para digitar o QR Code do pallet..." autocomplete="off">
+        <input type="text" id="inputQrDirecionar" inputmode="none" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Bipe ou cole o QR Code do pallet..." autocomplete="off">
         <button type="button" class="btn vd" onclick="confirmarDirecionamento()">Direcionar Pallet</button>
       </div>
+      <p class="dica-bipagem">Ao selecionar o destino, o campo fica pronto para o coletor. Toque no campo para abrir o teclado.</p>
     </div>
 
     <div class="card">
       <div class="resumo-topo">
-        <h2 style="margin:0">Pallets Ainda no Buffer</h2>
-        <span class="tag buffer" id="lblQtdNoBufferDir">0 no buffer</span>
+        <div>
+          <h2 style="margin-bottom:2px">Totes aguardando no Buffer</h2>
+          <span style="font-size:13px;color:var(--sub)">Todas as totes de pallets fechados ainda no buffer, inclusive pendentes neste aparelho.</span>
+        </div>
+        <div class="resumo-topo" style="margin-bottom:0">
+          <button type="button" class="btn peq" onclick="sincronizarTudo(true)">Atualizar Grid</button>
+          <div class="kpi-total"><span>Totes no Buffer</span><b id="totalTotesDirecionamento">0</b></div>
+        </div>
       </div>
-      <div class="table-wrap">
+      <input type="search" id="filtroTotesBuffer" placeholder="Filtrar por tote, QR ou ETD..." style="width:100%;margin-bottom:10px" autocomplete="off" aria-label="Filtrar totes no buffer">
+      <div class="table-wrap" style="max-height:420px;overflow-y:auto">
         <table>
-          <thead>
-            <tr><th>QR Code</th><th>ETD</th><th>Caixas</th><th>Criado em</th><th>Ações</th></tr>
-          </thead>
-          <tbody id="tbPalletsBufferDir"></tbody>
+          <thead><tr><th>Tote / Caixa</th><th>QR do Pallet</th><th>ETD</th><th>Status</th></tr></thead>
+          <tbody id="tbTotesBuffer"></tbody>
         </table>
       </div>
     </div>
@@ -463,6 +519,22 @@
       <div class="linha">
         <input type="text" id="inputQrPerdido" enterkeyhint="done" placeholder="Informe ou bipe o código do pallet / QR..." autocomplete="off">
         <button type="button" class="btn vm" onclick="marcarPerdido()">Pallet Não Registrado / Perdido</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="resumo-topo">
+        <div>
+          <h2 style="margin-bottom:2px">Pallets Perdidos</h2>
+          <span style="font-size:13px;color:var(--sub)">Ocorrências em aberto. Não entram na contagem nem na lista de totes do buffer.</span>
+        </div>
+        <div class="kpi-total kpi-perdido"><span>Pallets Perdidos</span><b id="totalPalletsPerdidos">0</b></div>
+      </div>
+      <div class="table-wrap" style="max-height:360px;overflow-y:auto">
+        <table>
+          <thead><tr><th>QR do Pallet</th><th>ETD</th><th>Totes vinculadas</th><th>Atualizado em</th><th>Status</th></tr></thead>
+          <tbody id="tbPalletsPerdidos"></tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -484,7 +556,7 @@
         </select>
       </div>
 
-      <input type="text" id="inputToteSolta" class="scan-input rf-scan" inputmode="none" enterkeyhint="done" placeholder="Bipe a tote solta (toque aqui para digitar manual)..." autocomplete="off">
+      <input type="text" id="inputToteSolta" inputmode="none" autocapitalize="off" spellcheck="false" class="scan-input" enterkeyhint="done" placeholder="Bipe ou digite a tote solta e pressione Enter..." autocomplete="off">
 
       <div class="table-wrap">
         <table>
@@ -497,15 +569,26 @@
     </div>
   </section>
 
-  <!-- ABA 4: QR CODE VAZIO -->
+  <!-- ABA 4: QR CODE POR HORÁRIO -->
   <section id="qrcode" class="aba">
     <div class="card">
-      <h2>Gerar e Imprimir QR Codes Vazios</h2>
+      <h2>Gerar e Imprimir QR Codes por Horário (ETD)</h2>
+      <p style="font-size:14px;color:var(--sub);margin:0 0 6px 0">
+        Escolha o horário ou <b>PALLET MISTO</b>, gere os QR Codes e imprima. Para QR misto, confirme um ETD ou escolha sem horário. A etiqueta identifica o tipo e o horário.
+      </p>
+      <label>Horário (ETD) dos QR Codes</label>
+      <div class="grid-opcoes" id="gridEtdQr"></div>
+      <div id="boxGerarQrMisto" class="hidden" style="margin-bottom:12px">
+        <label for="selectEtdGerarMisto">Confirme o ETD do QR misto ou mantenha sem horário</label>
+        <select id="selectEtdGerarMisto" style="width:100%"></select>
+        <p id="dicaGerarMisto" class="dica-bipagem"></p>
+      </div>
       <div class="linha" style="margin-bottom:12px">
         <input type="number" id="qtdGerar" value="1" min="1" max="30" style="width:85px">
-        <button type="button" class="btn" onclick="gerarQRs()">+ Gerar QR Vazio</button>
-        <button type="button" class="btn vd" onclick="imprimirVazios()">Imprimir Vazios</button>
-        <button type="button" class="btn vm" onclick="apagarTodosVazios()">Apagar Todos Vazios</button>
+        <button type="button" class="btn" onclick="gerarQRs()" id="btnGerarQr">+ Gerar QR do Horário</button>
+        <button type="button" class="btn vd" onclick="imprimirHorario()">Imprimir Seleção <span id="lblEtdQrBtn"></span></button>
+        <button type="button" class="btn lr" onclick="imprimirVazios()">Imprimir Todos Disponíveis</button>
+        <button type="button" class="btn vm" onclick="apagarVaziosHorario()">Apagar Disponíveis da Seleção</button>
       </div>
       <div class="linha">
         <div><label>Largura do rolo (mm)</label><input type="number" id="etqLarg" step="1" style="width:110px"></div>
@@ -522,7 +605,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Código QR</th><th>Status</th><th>Criado em</th><th>Vínculo / Detalhe</th><th>Ação</th></tr>
+            <tr><th>Código QR</th><th>ETD</th><th>Status</th><th>Criado em</th><th>Vínculo / Detalhe</th><th>Ação</th></tr>
           </thead>
           <tbody id="tbQrs"></tbody>
         </table>
@@ -575,43 +658,31 @@ const store = {
 };
 const lerJson = (k, def) => { try { return JSON.parse(store.get(k)) || def; } catch (e) { return def; } };
 
-/* ---------- Controle de Foco RF sem Teclado Virtual ---------- */
-function focarSemTeclado(el) {
-  if (!el) return;
-  el.setAttribute('inputmode', 'none');
-  el.focus({ preventScroll: true });
+/* Foco de coletor: campo editável, sem solicitar teclado virtual.
+   O toque direto libera a digitação manual, inclusive se já estiver focado. */
+function focoColetor(id) {
+  const inp = $(id);
+  if (!inp || !inp.getClientRects().length) return;
+  if (document.activeElement === inp && inp.inputMode !== 'none') inp.blur();
+  inp.inputMode = 'none';
+  inp.focus();
 }
-
-document.querySelectorAll('.rf-scan').forEach(el => {
-  el.addEventListener('pointerdown', () => {
-    el.setAttribute('inputmode', 'text');
+function prepararCampoColetor(id) {
+  const inp = $(id);
+  const liberarTeclado = () => {
+    if (inp.inputMode === 'none' && document.activeElement === inp) inp.blur();
+    inp.inputMode = 'text';
+  };
+  inp.addEventListener('blur', () => { inp.inputMode = 'none'; });
+  // Antes do foco nativo do toque, informa ao navegador que o teclado é permitido.
+  inp.addEventListener('pointerdown', liberarTeclado);
+  if (!window.PointerEvent) inp.addEventListener('touchstart', liberarTeclado, { passive: true });
+  inp.addEventListener('click', () => {
+    liberarTeclado();
+    if (document.activeElement !== inp) inp.focus();
   });
-  el.addEventListener('blur', () => {
-    el.setAttribute('inputmode', 'none');
-  });
-});
-
-document.addEventListener('keydown', e => {
-  const tag = (document.activeElement && document.activeElement.tagName) || '';
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  if (e.ctrlKey || e.altKey || e.metaKey || e.key.length !== 1) return;
-
-  let alvo = null;
-  if ($('#operacao').classList.contains('ativa')) {
-    if (!$('#secFechamento').classList.contains('hidden')) alvo = $('#inputQrFechar');
-    else if (!$('#secBipagem').classList.contains('hidden')) alvo = $('#inputTote');
-  } else if ($('#direcionamento').classList.contains('ativa')) {
-    alvo = $('#inputQrDirecionar');
-  } else if ($('#soltas').classList.contains('ativa')) {
-    alvo = $('#inputToteSolta');
-  }
-
-  if (alvo) {
-    focarSemTeclado(alvo);
-    alvo.value += e.key;
-    e.preventDefault();
-  }
-});
+}
+['#inputTote', '#inputQrFechar', '#inputQrDirecionar', '#inputToteSolta'].forEach(prepararCampoColetor);
 
 /* ---------- Gerador de QR Code (byte mode, ECC M, versões 1-3) ---------- */
 const QR = (() => {
@@ -688,6 +759,13 @@ function msg(tipo, texto, el = '#msg') {
 
 /* ---------- Config e Estado ---------- */
 const HORARIOS = ['01:00', '02:00', '03:00', '09:00', '13:00', '14:00', '15:30', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '00:00'];
+const MISTO = 'MISTO';
+const SEM_ETD = 'SEM ETD';
+const ehMisto = p => p.misto === true;
+const rotuloEtd = p => ehMisto(p) ? `MISTO / ${p.etd || SEM_ETD}` : (p.etd || SEM_ETD);
+const opcoesEtd = (vazio, sem = false) => `<option value="">${vazio}</option>` +
+  HORARIOS.map(h => `<option value="${h}">${h}</option>`).join('') +
+  (sem ? `<option value="${SEM_ETD}">Sem horário</option>` : '');
 const DESTINOS = ['INFEED 11', 'INFEED 12', 'INFEED 13', 'INFEED 14', 'INFEED 21', 'INFEED 22', 'PMO 7', 'PMO 8'];
 const DESTINOS_SOLTA = ['BANCADA', 'SHIPPING', ...DESTINOS];
 
@@ -699,9 +777,38 @@ const cfg = Object.assign({ api: location.origin, docId: '', operador: '' }, ler
 if (!cfg.api || cfg.api === 'null') cfg.api = location.origin;
 
 let consolidacao = lerJson('sp04_buf_cons', { etd: null, emBipagem: false, totes: [] });
+let etdMistoConfirmado = null;
+let ultimoQrMisto = null;
+function montagemMista() { return consolidacao.etd === MISTO; }
+function etdDaTote(tote) {
+  const h = consolidacao.etdsTotes?.[tote];
+  return HORARIOS.includes(h) ? h : '';
+}
+function sugestaoMisto(agora = new Date()) {
+  const horarios = [...new Set(consolidacao.totes.map(etdDaTote).filter(Boolean))];
+  const min = agora.getHours() * 60 + agora.getMinutes();
+  const distancia = h => {
+    const [hh, mm] = h.split(':').map(Number);
+    const d = hh * 60 + mm - min;
+    // Mesma janela de virada de dia do painel ETD existente.
+    return d < -20 ? d + 1440 : d;
+  };
+  return horarios.sort((a,b) => distancia(a) - distancia(b))[0] || '';
+}
+function novoCodigoMisto() {
+  let c;
+  do {
+    const bytes = new Uint8Array(6);
+    if (globalThis.crypto?.getRandomValues) crypto.getRandomValues(bytes);
+    else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    c = 'MIX-' + Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('').toUpperCase();
+  } while (bancoQRs.some(q => q.codigo === c) || bancoPallets.some(p => p.qrCode === c));
+  return c;
+}
 let palletsPendentesSync = lerJson('sp04_pallets_pendentes_sync', []);
 let destinoSel = store.get('sp04_buf_dest') || null;
 let destinoSoltaSel = store.get('sp04_solta_dest') || 'BANCADA';
+let etdQrSel = store.get('sp04_qr_etd') || null;
 
 let estado = {};
 let bancoQRs = [];
@@ -778,10 +885,12 @@ async function gravar(patch) {
 
 const porData = (a, b) => (b.ts || '').localeCompare(a.ts || '');
 const doTipo = pref => Object.keys(estado).filter(k => k.startsWith(pref)).map(k => ({ ...estado[k] }));
-const semMarcas = o => { const c = { ...o }; delete c.pendenteSync; return c; };
+const semMarcas = o => { const c = { ...o }; delete c.pendenteSync; delete c.qrCriadoMisto; return c; };
+const palletNoBuffer = p => p.status === 'NO BUFFER';
+const palletPerdido = p => String(p.status || '').toUpperCase().includes('PERDIDO');
 
 function montarBancos() {
-  bancoQRs = doTipo('q:').map(q => ({ status: 'VAZIO', criadoEm: '', detalhe: '', ...q, codigo: q.codigo || '' })).sort(porData);
+  bancoQRs = doTipo('q:').map(q => ({ status: 'VAZIO', criadoEm: '', detalhe: '', etd: '', ...q, codigo: q.codigo || '' })).sort(porData);
   const doGrid = doTipo('p:').map(p => ({
     etd: 'SEM ETD', status: 'NO BUFFER', destino: 'AGUARDANDO NO BUFFER', criadoEm: '', atualizadoEm: '', operador: '',
     ...p, qrCode: p.qrCode || '', totes: Array.isArray(p.totes) ? p.totes.map(String) : []
@@ -839,11 +948,19 @@ async function gravarPalletNoGrid(item) {
     e.dup = true; throw e;
   }
   const patch = { ['p:' + item.qrCode]: semMarcas(item) };
-  const q = estado['q:' + item.qrCode];
+  let q = estado['q:' + item.qrCode];
+  if (ehMisto(item)) {
+    if (item.qrCriadoMisto && !q) q = { codigo: item.qrCode, etd: item.etd, misto: true, status: 'VAZIO', criadoEm: item.criadoEm, ts: item.ts };
+    else if (!q || !ehMisto(q) || q.etd !== item.etd || q.status !== 'VAZIO' || item.qrCriadoMisto) {
+      const e = new Error('QR misto indisponível ou com ETD diferente do confirmado.'); e.validacao = true; throw e;
+    }
+  } else if (q && ehMisto(q)) {
+    const e = new Error('Use um QR normal para um pallet de horário único.'); e.validacao = true; throw e;
+  }
   if (q) patch['q:' + item.qrCode] = {
     ...q,
-    status: item.status,
-    detalhe: item.status === 'DIRECIONADO' ? `${item.destino} (ETD ${item.etd})` : `ETD ${item.etd} (${item.totes.length} totes)`
+    status: palletPerdido(item) ? 'PERDIDO' : item.status,
+    detalhe: palletPerdido(item) ? 'Não registrado / Perdido' : item.status === 'DIRECIONADO' ? `${item.destino} (ETD ${item.etd})` : `ETD ${item.etd} (${item.totes.length} totes)`
   };
   await gravar(patch);
 }
@@ -877,9 +994,10 @@ async function sincronizarPalletsPendentes(mostrarAviso = true) {
 function renderPendentesPalletBanner() {
   const box = $('#boxPendentesPallet');
   if (!box) return;
-  if (palletsPendentesSync.length > 0) {
+  const pendentesVisiveis = palletsPendentesSync.filter(p => !palletPerdido(p));
+  if (pendentesVisiveis.length > 0) {
     box.classList.remove('hidden');
-    $('#lblQtdPendentes').textContent = palletsPendentesSync.length;
+    $('#lblQtdPendentes').textContent = pendentesVisiveis.length;
   } else {
     box.classList.add('hidden');
   }
@@ -937,8 +1055,8 @@ document.querySelectorAll('nav button').forEach(b => b.addEventListener('click',
   document.querySelectorAll('.aba').forEach(s => s.classList.toggle('ativa', s.id === b.dataset.aba));
   const aba = b.dataset.aba;
   if (aba === 'operacao') { renderOperacao(); sincronizarPalletsPendentes(false); }
-  if (aba === 'direcionamento') { renderDirecionamento(); setTimeout(() => focarSemTeclado($('#inputQrDirecionar')), 40); }
-  if (aba === 'soltas') { renderSoltas(); setTimeout(() => focarSemTeclado($('#inputToteSolta')), 40); }
+  if (aba === 'direcionamento') { renderDestinos(); renderDirecionamento(); }
+  if (aba === 'soltas') { renderSoltas(); focoColetor('#inputToteSolta'); }
   if (aba === 'qrcode') renderQRs();
   if (aba === 'consulta') executarConsulta();
   if (aba === 'config') preencherCfg();
@@ -946,12 +1064,13 @@ document.querySelectorAll('nav button').forEach(b => b.addEventListener('click',
 
 /* ---------- ABA 1: BUFFER ---------- */
 function renderContagem() {
-  // Conta apenas pallets que estão efetivamente NO BUFFER (exclui DIRECIONADO e NÃO REGISTRADO / PERDIDO)
-  const noBuffer = bancoPallets.filter(p => p.status === 'NO BUFFER');
+  // Somente o status NO BUFFER entra na contagem.
+  const noBuffer = bancoPallets.filter(palletNoBuffer);
 
   $('#totalPallets').textContent = noBuffer.length;
-  $('#gridContagem').innerHTML = HORARIOS.map(h => {
-    const qtd = noBuffer.filter(p => p.etd === h).length;
+  $('#totalMistosBuffer').textContent = noBuffer.filter(ehMisto).length;
+  $('#gridContagem').innerHTML = [...HORARIOS, SEM_ETD].map(h => {
+    const qtd = noBuffer.filter(p => h === SEM_ETD ? !HORARIOS.includes(p.etd) : p.etd === h).length;
     const isProx = h === proximoEtdAtual ? ' destaque-etd' : '';
     return `<div class="kpi-hora ${qtd > 0 ? 'ativo' : ''}${isProx}"><span>${h}</span><b>${qtd}</b></div>`;
   }).join('');
@@ -960,17 +1079,18 @@ function renderContagem() {
 function renderHorarios() {
   const g = $('#gridHorarios');
   g.innerHTML = '';
-  HORARIOS.forEach(h => {
+  [...HORARIOS, MISTO].forEach(h => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'btn-opcao' + (h === proximoEtdAtual ? ' proximo-etd' : '');
-    b.textContent = h;
+    b.textContent = h === MISTO ? 'PALLET MISTO' : h;
     b.onclick = () => {
-      consolidacao = { etd: h, emBipagem: true, totes: [] };
+      if (salvando) return;
+      consolidacao = { etd: h, emBipagem: true, totes: [], ...(h === MISTO ? { etdsTotes: {}, etdProximas: '' } : {}) };
+      etdMistoConfirmado = null;
       salvarLocal();
       renderOperacao();
-      focarSemTeclado($('#inputTote'));
-      setTimeout(() => focarSemTeclado($('#inputTote')), 40);
+      focoColetor('#inputTote');
     };
     g.appendChild(b);
   });
@@ -981,20 +1101,22 @@ $('#inputTote').addEventListener('keydown', e => {
   e.preventDefault();
   const code = e.target.value.trim().toUpperCase();
   e.target.value = '';
-  focarSemTeclado(e.target);
   if (!code) return;
 
   if (consolidacao.totes.includes(code)) {
     bip(false);
     return msg('erro', `Tote ${code} já foi bipada neste pallet.`);
   }
-  const jaExiste = bancoPallets.find(p => p.totes.includes(code));
+  const jaExiste = bancoPallets.find(p => palletNoBuffer(p) && p.totes.includes(code));
   if (jaExiste) {
     bip(false);
     return msg('erro', `Tote ${code} já está vinculada ao QR ${jaExiste.qrCode} (${jaExiste.status}).`);
   }
 
   consolidacao.totes.unshift(code);
+  if (montagemMista()) {
+    consolidacao.etdsTotes = { ...consolidacao.etdsTotes, [code]: consolidacao.etdProximas || '' };
+  }
   salvarLocal();
   renderTotes();
   bip(true);
@@ -1003,9 +1125,9 @@ $('#inputTote').addEventListener('keydown', e => {
 
 function removerTote(code) {
   consolidacao.totes = consolidacao.totes.filter(t => t !== code);
+  if (consolidacao.etdsTotes) delete consolidacao.etdsTotes[code];
   salvarLocal();
   renderTotes();
-  focarSemTeclado($('#inputTote'));
 }
 
 function cancelarConsolidacao() {
@@ -1020,38 +1142,99 @@ function abrirFechamento() {
     bip(false);
     return msg('erro', 'Bipe pelo menos uma caixa antes de fechar o pallet.');
   }
-  $('#fechEtd').textContent = consolidacao.etd;
+  const misto = montagemMista();
+  etdMistoConfirmado = null;
+  $('#fechEtd').textContent = misto ? 'MISTO — confirme o horário' : consolidacao.etd;
+  $('#tituloFechamento').textContent = misto ? 'Fechar Pallet Misto' : 'Fechar Pallet no Buffer — Bipe o QR Code do Horário';
+  $('#boxFechamentoMisto').classList.toggle('hidden', !misto);
+  $('#instrucaoFechamentoNormal').classList.toggle('hidden', misto);
   $('#fechQtd').textContent = consolidacao.totes.length;
   $('#secBipagem').classList.add('hidden');
   $('#secFechamento').classList.remove('hidden');
   $('#inputQrFechar').value = '';
-  focarSemTeclado($('#inputQrFechar'));
-  setTimeout(() => focarSemTeclado($('#inputQrFechar')), 40);
+  if (misto) {
+    const sugerido = sugestaoMisto();
+    const sem = consolidacao.totes.filter(t => !etdDaTote(t)).length;
+    $('#sugestaoEtdMisto').textContent = (sugerido ? `ETD mais próximo encontrado: ${sugerido}.` : 'Nenhum ETD informado nas totes. Escolha um horário ou mantenha sem horário.') + (sem ? ` ${sem} tote(s) sem ETD informado.` : '');
+    $('#btnConfirmarEtdMisto').textContent = sugerido ? `Confirmar ${sugerido}` : 'Nenhum ETD sugerido';
+    $('#btnConfirmarEtdMisto').disabled = !sugerido;
+    $('#btnConfirmarEtdMisto').dataset.etd = sugerido;
+    $('#selectEtdFecharMisto').innerHTML = opcoesEtd('Selecione o horário');
+    $('#selectEtdFecharMisto').value = sugerido;
+    atualizarConfirmacaoMisto();
+  } else {
+    $('#inputQrFechar').disabled = false;
+    $('#btnConfirmarVinculo').disabled = false;
+    focoColetor('#inputQrFechar');
+  }
+}
+
+function atualizarConfirmacaoMisto() {
+  const confirmado = !!etdMistoConfirmado;
+  $('#lblConfirmacaoMisto').textContent = confirmado ? `Confirmado: MISTO / ${etdMistoConfirmado}` : 'Confirme um horário ou escolha manter sem horário para continuar.';
+  $('#inputQrFechar').disabled = !confirmado;
+  $('#btnConfirmarVinculo').disabled = !confirmado;
+  $('#btnCriarQrMistoFechar').disabled = !confirmado;
+}
+function definirEtdMisto(etd) {
+  if (salvando || !montagemMista() || !(HORARIOS.includes(etd) || etd === SEM_ETD)) return;
+  etdMistoConfirmado = etd;
+  $('#fechEtd').textContent = `MISTO / ${etd}`;
+  atualizarConfirmacaoMisto();
+  focoColetor('#inputQrFechar');
+}
+function confirmarEtdSugerido() { definirEtdMisto($('#btnConfirmarEtdMisto').dataset.etd); }
+function criarQrMistoEFechar() {
+  if (salvando || !montagemMista() || !etdMistoConfirmado) return;
+  confirmarFechamento(novoCodigoMisto());
+}
+function mostrarUltimoQrMisto(item) {
+  ultimoQrMisto = { codigo: item.qrCode, etd: item.etd, misto: true };
+  $('#lblUltimoQrMisto').textContent = `${item.qrCode} — ${rotuloEtd(ultimoQrMisto)}`;
+  $('#previewUltimoQrMisto').innerHTML = htmlEtq(ultimoQrMisto);
+  $('#boxUltimoQrMisto').classList.remove('hidden');
+}
+function imprimirUltimoQrMisto() {
+  if (ultimoQrMisto) imprimirLista([ultimoQrMisto], 'Nenhum QR misto criado.');
 }
 
 function voltarBipagem() {
   $('#secFechamento').classList.add('hidden');
   $('#secBipagem').classList.remove('hidden');
-  focarSemTeclado($('#inputTote'));
+  focoColetor('#inputTote');
 }
 
-async function confirmarFechamento() {
-  if (salvando) return;
+async function confirmarFechamento(qrNovo = '') {
+  if (salvando || !consolidacao.totes.length) return;
+  const misto = montagemMista();
+  if (misto && !etdMistoConfirmado) return msg('erro', 'Confirme o horário do pallet misto ou escolha sem horário.');
+  const etd = misto ? etdMistoConfirmado : consolidacao.etd;
   const inp = $('#inputQrFechar');
-  const qr = inp.value.trim().toUpperCase();
+  const qr = qrNovo || inp.value.trim().toUpperCase();
   inp.value = '';
-  if (!qr) { bip(false); focarSemTeclado(inp); return msg('erro', 'Informe ou bipe o QR Code vazio.'); }
+  if (!qr) { bip(false); return msg('erro', 'Informe ou bipe o QR Code do horário.'); }
 
   if (bancoPallets.some(p => p.qrCode === qr)) {
     bip(false);
-    focarSemTeclado(inp);
     return msg('erro', `O QR Code ${qr} já está ocupado por outro pallet.`);
+  }
+
+  // Trava: o QR precisa ser do mesmo horário do pallet
+  const qrInfo = bancoQRs.find(q => q.codigo === qr);
+  if (misto && !qrNovo && (!qrInfo || !ehMisto(qrInfo) || qrInfo.status !== 'VAZIO' || qrInfo.etd !== etd)) {
+    bip(false);
+    return msg('erro', `Use um QR misto disponível de ${etd} ou crie um novo QR misto.`);
+  }
+  if (!misto && (qr.startsWith('MIX-') || (qrInfo && (ehMisto(qrInfo) || (qrInfo.etd && qrInfo.etd !== etd))))) {
+    bip(false);
+    return msg('erro', `QR ${qr} é de ${qrInfo ? rotuloEtd(qrInfo) : 'MISTO'}. Use um QR normal de ${etd}.`);
   }
 
   const agora = agoraBR();
   const itemPallet = {
     qrCode: qr,
-    etd: consolidacao.etd,
+    etd,
+    ...(misto ? { misto: true, etdsTotes: Object.fromEntries(consolidacao.totes.map(t => [t, etdDaTote(t) || SEM_ETD])), ...(qrNovo ? { qrCriadoMisto: true } : {}) } : {}),
     status: 'NO BUFFER',
     destino: 'AGUARDANDO NO BUFFER',
     totes: [...consolidacao.totes],
@@ -1069,12 +1252,12 @@ async function confirmarFechamento() {
     gridConectado = true;
     salvarLocal();
     renderOperacao();
-    renderDirecionamento();
-    renderQRs();
+    renderTudo();
+    if (qrNovo) mostrarUltimoQrMisto(itemPallet);
     bip(true);
     msg('ok', `Pallet ${qr} salvo no Grid (${itemPallet.totes.length} caixa(s) • ETD ${itemPallet.etd}).`);
   } catch (e) {
-    if (e.dup) {
+    if (e.dup || e.validacao) {
       consolidacao = backup;
       salvarLocal();
       renderOperacao();
@@ -1088,6 +1271,7 @@ async function confirmarFechamento() {
     salvarLocal();
     renderOperacao();
     renderDirecionamento();
+    if (qrNovo) mostrarUltimoQrMisto(itemPallet);
     bip(true);
     msg('info', `Sem conexão com o Grid: pallet ${qr} salvo no aparelho e será enviado quando conectar.`);
   } finally {
@@ -1100,15 +1284,47 @@ $('#inputQrFechar').addEventListener('keydown', e => {
 });
 
 function renderTotes() {
+  const misto = montagemMista();
   $('#lblQtd').textContent = consolidacao.totes.length;
+  $('#thEtdTote').classList.toggle('hidden', !misto);
   $('#tbTotes').innerHTML = consolidacao.totes.length
     ? consolidacao.totes.map((t, i) => `<tr>
         <td><b>${consolidacao.totes.length - i}</b></td>
         <td style="font-family:monospace">${esc(t)}</td>
-        <td><button type="button" class="btn vm peq" onclick="removerTote('${esc(t)}')">Remover</button></td>
+        ${misto ? `<td><select class="etd-tote-mista" data-tote="${esc(t)}" aria-label="ETD da tote ${esc(t)}">${opcoesEtd('Não informado')}</select></td>` : ''}
+        <td><button type="button" class="btn vm peq" data-remover-tote="${esc(t)}">Remover</button></td>
       </tr>`).join('')
-    : '<tr><td colspan="3" class="vazio-txt">Nenhuma caixa bipada ainda.</td></tr>';
+    : `<tr><td colspan="${misto ? 4 : 3}" class="vazio-txt">Nenhuma caixa bipada ainda.</td></tr>`;
+  if (misto) {
+    document.querySelectorAll('.etd-tote-mista').forEach(el => { el.value = etdDaTote(el.dataset.tote); });
+    atualizarResumoMisto();
+  }
 }
+function atualizarResumoMisto() {
+  const sugerido = sugestaoMisto();
+  const sem = consolidacao.totes.filter(t => !etdDaTote(t)).length;
+  $('#resumoMisto').textContent = `ETD mais próximo informado: ${sugerido || 'nenhum'} • ${sem} tote(s) sem horário. Você pode corrigir o ETD na lista.`;
+}
+$('#etdProximasTotes').innerHTML = opcoesEtd('Não informado');
+$('#etdProximasTotes').addEventListener('change', e => {
+  if (!montagemMista()) return;
+  consolidacao.etdProximas = e.target.value;
+  salvarLocal();
+  focoColetor('#inputTote');
+});
+$('#tbTotes').addEventListener('change', e => {
+  if (!montagemMista() || !e.target.matches('.etd-tote-mista')) return;
+  const t = e.target.dataset.tote;
+  if (!consolidacao.totes.includes(t)) return;
+  consolidacao.etdsTotes = { ...consolidacao.etdsTotes, [t]: e.target.value };
+  salvarLocal();
+  atualizarResumoMisto();
+  focoColetor('#inputTote');
+});
+$('#tbTotes').addEventListener('click', e => {
+  const b = e.target.closest('[data-remover-tote]');
+  if (b) { removerTote(b.dataset.removerTote); focoColetor('#inputTote'); }
+});
 
 function renderOperacao() {
   renderPendentesPalletBanner();
@@ -1118,9 +1334,13 @@ function renderOperacao() {
   $('#secBipagem').classList.toggle('hidden', !consolidacao.emBipagem);
   $('#secFechamento').classList.add('hidden');
   if (consolidacao.emBipagem) {
-    $('#lblEtd').textContent = consolidacao.etd;
+    const misto = montagemMista();
+    $('#lblEtd').textContent = misto ? 'PALLET MISTO' : consolidacao.etd;
+    $('#boxBipagemMista').classList.toggle('hidden', !misto);
+    $('#btnAbrirFechamento').textContent = misto ? 'Fechar Pallet Misto' : 'Fechar Pallet (Bipar QR do Horário)';
+    $('#inputTote').placeholder = misto ? 'Bipe a tote para o pallet misto...' : 'Bipe a caixa (Tote) para este horário...';
+    $('#etdProximasTotes').value = consolidacao.etdProximas || '';
     renderTotes();
-    setTimeout(() => focarSemTeclado($('#inputTote')), 40);
   }
 }
 
@@ -1133,65 +1353,42 @@ function renderDestinos() {
     b.type = 'button';
     b.className = 'btn-opcao' + (destinoSel === d ? ' selecionado' : '');
     b.textContent = d;
-    b.onclick = () => {
-      destinoSel = d;
-      salvarLocal();
-      renderDestinos();
-      focarSemTeclado($('#inputQrDirecionar'));
-    };
+    b.onclick = () => { destinoSel = d; salvarLocal(); renderDestinos(); focoColetor('#inputQrDirecionar'); };
     g.appendChild(b);
   });
 }
 
-function renderPalletsBufferDirecionar() {
-  const noBuffer = bancoPallets.filter(p => p.status === 'NO BUFFER');
-  const lbl = $('#lblQtdNoBufferDir');
-  if (lbl) lbl.textContent = `${noBuffer.length} no buffer`;
-  const tb = $('#tbPalletsBufferDir');
-  if (!tb) return;
-
-  tb.innerHTML = noBuffer.length
-    ? noBuffer.map(p => {
-        const pendTag = p.pendenteSync ? ' <span class="tag buffer" style="font-size:10px">LOCAL</span>' : '';
-        return `<tr>
-          <td style="font-family:monospace"><b>${esc(p.qrCode)}</b>${pendTag}</td>
-          <td><b>${esc(p.etd)}</b></td>
-          <td><span class="tag azul">${p.totes.length} cx</span></td>
-          <td>${esc(p.criadoEm || '-')}</td>
-          <td>
-            <div class="linha" style="gap:6px">
-              <button type="button" class="btn vd peq" onclick="direcionarRapido('${esc(p.qrCode)}')">Direcionar</button>
-              <button type="button" class="btn vm peq" onclick="marcarPerdido('${esc(p.qrCode)}')">Perdido</button>
-            </div>
-          </td>
-        </tr>`;
-      }).join('')
-    : '<tr><td colspan="5" class="vazio-txt">Nenhum pallet aguardando no Buffer.</td></tr>';
-}
-
 function renderDirecionamento() {
-  renderDestinos();
-  renderPalletsBufferDirecionar();
+  const noBuffer = bancoPallets.filter(palletNoBuffer);
+  const perdidos = bancoPallets.filter(palletPerdido);
+  const termo = $('#filtroTotesBuffer').value.trim().toUpperCase();
+  const totes = noBuffer.flatMap(p => p.totes.map(tote => ({ p, tote })));
+  const visiveis = totes.filter(({ p, tote }) => !termo || [tote, p.qrCode, rotuloEtd(p), p.etdsTotes?.[tote] || ''].some(v => String(v).toUpperCase().includes(termo)));
+  $('#totalTotesDirecionamento').textContent = totes.length;
+  $('#tbTotesBuffer').innerHTML = visiveis.length ? visiveis.map(({ p, tote }) => `<tr>
+    <td style="font-family:monospace"><b>${esc(tote)}</b></td>
+    <td>${esc(p.qrCode)}</td><td>${esc(rotuloEtd(p))}${ehMisto(p) ? `<small style="display:block">Tote: ${esc(p.etdsTotes?.[tote] || SEM_ETD)}</small>` : ''}</td>
+    <td><span class="tag buffer">${p.pendenteSync ? 'PENDENTE SYNC' : 'NO BUFFER'}</span></td>
+  </tr>`).join('') : `<tr><td colspan="4" class="vazio-txt">${termo ? 'Nenhuma tote encontrada para o filtro.' : 'Nenhuma tote aguardando no buffer.'}</td></tr>`;
+  $('#totalPalletsPerdidos').textContent = perdidos.length;
+  $('#tbPalletsPerdidos').innerHTML = perdidos.length ? perdidos.map(p => `<tr>
+    <td><b>${esc(p.qrCode)}</b></td><td>${esc(rotuloEtd(p))}</td>
+    <td>${p.totes.length ? `<b>${p.totes.length}</b> — ${esc(p.totes.join(', '))}` : 'Nenhuma tote registrada'}</td>
+    <td>${esc(p.atualizadoEm || p.criadoEm || '-')}</td>
+    <td><span class="tag perdido">PERDIDO</span>${p.pendenteSync ? ' <span class="tag buffer">PENDENTE SYNC</span>' : ''}</td>
+  </tr>`).join('') : '<tr><td colspan="5" class="vazio-txt">Nenhum pallet perdido registrado.</td></tr>';
 }
-
-function direcionarRapido(qr) {
-  $('#inputQrDirecionar').value = qr;
-  if (!destinoSel) {
-    bip(false);
-    focarSemTeclado($('#inputQrDirecionar'));
-    return msg('info', `Pallet ${qr} selecionado. Agora escolha o destino acima e clique em Direcionar Pallet.`);
-  }
-  confirmarDirecionamento();
-}
+$('#filtroTotesBuffer').addEventListener('input', renderDirecionamento);
 
 async function confirmarDirecionamento() {
   if (salvando) return;
   const inp = $('#inputQrDirecionar');
   const qr = inp.value.trim().toUpperCase();
   inp.value = '';
-  focarSemTeclado(inp);
+  if (document.activeElement !== inp) focoColetor('#inputQrDirecionar');
   if (!qr) { bip(false); return msg('erro', 'Informe ou bipe o QR Code do pallet.'); }
   if (!destinoSel) { bip(false); return msg('erro', 'Selecione o destino (Infeed ou PMO) primeiro.'); }
+  const destino = destinoSel;
 
   const pallet = bancoPallets.find(p => p.qrCode === qr);
   if (!pallet) {
@@ -1204,23 +1401,23 @@ async function confirmarDirecionamento() {
   try {
     if (pallet.pendenteSync) {
       const pend = palletsPendentesSync.find(p => p.qrCode === qr);
-      if (pend) Object.assign(pend, { status: 'DIRECIONADO', destino: destinoSel, atualizadoEm: agora });
+      if (pend) Object.assign(pend, { status: 'DIRECIONADO', destino, atualizadoEm: agora });
       montarBancos();
       salvarLocal();
     } else {
       await lerEstado();
       const atual = estado['p:' + qr];
       if (!atual) throw new Error(`QR ${qr} não encontrado no Grid.`);
-      const patch = { ['p:' + qr]: { ...atual, status: 'DIRECIONADO', destino: destinoSel, atualizadoEm: agora, operador: cfg.operador || atual.operador || '' } };
+      const patch = { ['p:' + qr]: { ...atual, status: 'DIRECIONADO', destino, atualizadoEm: agora, operador: cfg.operador || atual.operador || '' } };
       const q = estado['q:' + qr];
-      if (q) patch['q:' + qr] = { ...q, status: 'DIRECIONADO', detalhe: `${destinoSel} (ETD ${atual.etd})` };
+      if (q) patch['q:' + qr] = { ...q, status: 'DIRECIONADO', detalhe: `${destino} (ETD ${atual.etd})` };
       await gravar(patch);
       gridConectado = true;
     }
     atualizarPillSync();
     renderTudo();
     bip(true);
-    msg('ok', `Pallet ${qr} direcionado para ${destinoSel}.`);
+    msg('ok', `Pallet ${qr} direcionado para ${destino}.`);
   } catch (e) {
     if (!e.status) gridConectado = false;
     atualizarPillSync();
@@ -1249,7 +1446,7 @@ function renderSoltas() {
       $('#inputDestinoSoltaCustom').value = '';
       salvarLocal();
       renderSoltas();
-      focarSemTeclado($('#inputToteSolta'));
+      focoColetor('#inputToteSolta');
     };
     g.appendChild(b);
   });
@@ -1277,12 +1474,13 @@ function obterDestinoSoltaAtivo() {
   return custom || destinoSoltaSel || 'BANCADA';
 }
 
+$('#selectEtdSolta').addEventListener('change', () => focoColetor('#inputToteSolta'));
+
 $('#inputToteSolta').addEventListener('keydown', async e => {
   if (e.key !== 'Enter') return;
   e.preventDefault();
   const tote = e.target.value.trim().toUpperCase();
   e.target.value = '';
-  focarSemTeclado(e.target);
   if (!tote) return;
 
   const destino = obterDestinoSoltaAtivo();
@@ -1317,24 +1515,59 @@ async function removerSolta(id) {
   }
 }
 
-/* ---------- ABA 4: QR CODE VAZIO & PERDIDO ---------- */
+/* ---------- ABA 4: QR CODE POR HORÁRIO ---------- */
+const disponiveis = () => bancoQRs.filter(q => q.status === 'VAZIO' && !bancoPallets.some(p => p.qrCode === q.codigo));
+const qrsDaSelecao = () => disponiveis().filter(q => etdQrSel === MISTO ? ehMisto(q) : !ehMisto(q) && q.etd === etdQrSel);
+$('#selectEtdGerarMisto').innerHTML = opcoesEtd('Confirme o horário...', true);
+const ordemEtd = q => { const i = HORARIOS.indexOf(q.etd); return i < 0 ? 999 : i; };
+
+function renderEtdQr() {
+  if (!etdQrSel || ![...HORARIOS, MISTO].includes(etdQrSel)) etdQrSel = proximoEtdAtual || HORARIOS[0];
+  const g = $('#gridEtdQr');
+  g.innerHTML = '';
+  [...HORARIOS, MISTO].forEach(h => {
+    const qtd = disponiveis().filter(q => h === MISTO ? ehMisto(q) : !ehMisto(q) && q.etd === h).length;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn-opcao' + (etdQrSel === h ? ' selecionado' : '') + (h === proximoEtdAtual ? ' proximo-etd' : '');
+    b.innerHTML = `${h === MISTO ? 'PALLET MISTO' : h}<small>${qtd} disp.</small>`;
+    b.onclick = () => {
+      if (etdQrSel !== h && h === MISTO) $('#selectEtdGerarMisto').value = montagemMista() ? sugestaoMisto() : '';
+      etdQrSel = h; store.set('sp04_qr_etd', h); renderQRs();
+    };
+    g.appendChild(b);
+  });
+  $('#lblEtdQrBtn').textContent = etdQrSel;
+  $('#boxGerarQrMisto').classList.toggle('hidden', etdQrSel !== MISTO);
+  $('#btnGerarQr').textContent = etdQrSel === MISTO ? '+ Confirmar e gerar QR misto' : '+ Gerar QR do Horário';
+  const sugerido = montagemMista() ? sugestaoMisto() : '';
+  $('#dicaGerarMisto').textContent = sugerido ? `ETD mais próximo informado na montagem atual: ${sugerido}.` : 'Sem ETD das totes disponível nesta tela; confirme o horário conhecido ou selecione Sem horário.';
+}
+
 async function gerarQRs() {
+  if (!etdQrSel) { bip(false); return msg('erro', 'Selecione o horário (ETD) dos QR Codes.'); }
+  if (salvando) return;
+  const misto = etdQrSel === MISTO;
+  const etd = misto ? $('#selectEtdGerarMisto').value : etdQrSel;
+  if (misto && !(HORARIOS.includes(etd) || etd === SEM_ETD)) return msg('erro', 'Confirme um ETD ou escolha Sem horário antes de gerar o QR misto.');
+  if (misto && !confirm(`Criar QR(s) MISTO / ${etd}?`)) return;
   const qtd = Math.min(Math.max(parseInt($('#qtdGerar').value, 10) || 1, 1), 30);
   try {
     await lerEstado();
     const novos = [];
     while (novos.length < qtd) {
-      const c = `PLT-${Math.floor(100000 + Math.random() * 900000)}`;
+      const c = misto ? novoCodigoMisto() : `PLT-${Math.floor(100000 + Math.random() * 900000)}`;
       if (!estado['q:' + c] && !estado['p:' + c] && !novos.includes(c)) novos.push(c);
     }
     const patch = {}, agora = agoraBR(), ts = agoraISO();
-    novos.forEach(c => patch['q:' + c] = { codigo: c, status: 'VAZIO', criadoEm: agora, detalhe: 'Aguardando vínculo', ts });
+    novos.forEach(c => patch['q:' + c] = { codigo: c, etd, ...(misto ? { misto: true } : {}), status: 'VAZIO', criadoEm: agora, detalhe: `Aguardando pallet ${misto ? 'MISTO / ' : 'ETD '}${etd}`, ts });
     await gravar(patch);
     gridConectado = true;
     atualizarPillSync();
     renderQRs();
     bip(true);
-    msg('ok', `${novos.length} QR Code(s) vazio(s) gerado(s) no Grid.`);
+    if (misto) $('#selectEtdGerarMisto').value = '';
+    msg('ok', `${novos.length} QR Code(s) ${misto ? 'MISTO / ' : 'do horário '}${etd} gerado(s) no Grid.`);
   } catch (e) {
     if (!e.status) gridConectado = false;
     atualizarPillSync();
@@ -1353,35 +1586,48 @@ async function apagarQR(codigo) {
   }
 }
 
-async function apagarTodosVazios() {
-  const vazios = bancoQRs.filter(q => q.status === 'VAZIO');
-  if (!vazios.length) return msg('info', 'Não há QR Codes vazios para apagar.');
-  if (!confirm(`Apagar todos os ${vazios.length} QR Codes vazios?`)) return;
+async function apagarVaziosHorario() {
+  const lista = qrsDaSelecao();
+  if (!lista.length) return msg('info', `Não há QR Codes disponíveis do horário ${etdQrSel}.`);
+  if (!confirm(`Apagar os ${lista.length} QR Codes disponíveis do horário ${etdQrSel}?`)) return;
   try {
     const patch = {};
-    vazios.forEach(q => patch['q:' + q.codigo] = null);
+    lista.forEach(q => patch['q:' + q.codigo] = null);
     await gravar(patch);
     renderQRs();
-    msg('ok', `${vazios.length} QR Code(s) vazio(s) apagado(s).`);
+    msg('ok', `${lista.length} QR Code(s) do horário ${etdQrSel} apagado(s).`);
   } catch (e) {
     msg('erro', 'Erro ao apagar QR codes no Grid: ' + e.message);
   }
 }
 
-async function marcarPerdido(qrDireto) {
+/* ---------- Ocorrências de pallet (aba Direcionar) ---------- */
+async function marcarPerdido() {
+  if (salvando) return;
   const inp = $('#inputQrPerdido');
-  const qr = (qrDireto || inp.value).trim().toUpperCase();
-  if (!qrDireto) inp.value = '';
+  const qr = inp.value.trim().toUpperCase();
+  inp.value = '';
   if (!qr) { bip(false); return msg('erro', 'Informe ou bipe o código do pallet/QR.'); }
-  if (qrDireto && !confirm(`Marcar pallet ${qr} como NÃO REGISTRADO / PERDIDO?`)) return;
 
   const agora = agoraBR();
+  const ocorrencia = { status: 'NÃO REGISTRADO / PERDIDO', destino: 'NÃO REGISTRADO / PERDIDO', atualizadoEm: agora };
+  salvando = true;
   try {
+    // Se o pallet ainda está na fila local, preserve suas totes e o status ao sincronizar.
+    const pend = palletsPendentesSync.find(p => p.qrCode === qr);
+    if (pend && !estado['p:' + qr]) {
+      Object.assign(pend, ocorrencia);
+      montarBancos();
+      salvarLocal();
+      renderTudo();
+      bip(false);
+      return msg('info', `Pallet ${qr} marcado como PERDIDO neste aparelho. A ocorrência será enviada ao Grid na sincronização.`);
+    }
     await lerEstado();
     const atual = estado['p:' + qr];
-    const base = atual || { qrCode: qr, etd: 'SEM ETD', totes: [], criadoEm: agora, operador: cfg.operador || '', ts: agoraISO() };
-    const patch = { ['p:' + qr]: { ...base, status: 'NÃO REGISTRADO / PERDIDO', destino: 'NÃO REGISTRADO / PERDIDO', atualizadoEm: agora } };
     const q = estado['q:' + qr];
+    const base = atual || { qrCode: qr, etd: q?.etd || 'SEM ETD', ...(q && ehMisto(q) ? { misto: true } : {}), totes: [], criadoEm: agora, operador: cfg.operador || '', ts: agoraISO() };
+    const patch = { ['p:' + qr]: { ...base, ...ocorrencia } };
     if (q) patch['q:' + qr] = { ...q, status: 'PERDIDO', detalhe: 'Não registrado / Perdido' };
     await gravar(patch);
     gridConectado = true;
@@ -1394,6 +1640,8 @@ async function marcarPerdido(qrDireto) {
     atualizarPillSync();
     bip(false);
     msg('erro', 'Erro ao registrar ocorrência no Grid: ' + e.message);
+  } finally {
+    salvando = false;
   }
 }
 
@@ -1415,7 +1663,8 @@ function lerEtqCfg() {
 }
 function infoEtq() {
   $('#etqInfo').textContent = `No driver da Zebra configure: Largura ${etqCfg.larg} mm × Altura ${etqCfg.alt} mm, orientação Retrato. `
-    + `No Chrome: Margens Nenhuma, Escala 100%.` + (etqCfg.larg > 104 ? ' ATENÇÃO: a ZT411 imprime no máximo 104 mm de largura.' : '');
+    + `No Chrome: Margens Nenhuma, Escala 100%. Se a faixa preta do horário não sair, marque "Gráficos de plano de fundo".`
+    + (etqCfg.larg > 104 ? ' ATENÇÃO: a ZT411 imprime no máximo 104 mm de largura.' : '');
 }
 ['#etqLarg', '#etqAlt', '#etqOri'].forEach(id => $(id).addEventListener('change', () => { lerEtqCfg(); renderQRs(); }));
 
@@ -1423,48 +1672,63 @@ function htmlEtq(q) {
   const W = etqCfg.larg, H = etqCfg.alt, p = 3;
   const cw = etqCfg.pais ? H : W, ch = etqCfg.pais ? W : H;   // tamanho do conteúdo antes de girar
   const deitado = cw > ch;
-  const qr = Math.max(10, deitado ? Math.min(ch - 2 * p, cw * 0.55) : Math.min(cw - 2 * p, ch * 0.6));
+  const qr = Math.max(10, deitado ? Math.min(ch - 2 * p, cw * 0.55) : Math.min(cw - 2 * p, ch * 0.55));
   const tw = deitado ? cw - qr - 3 * p : cw - 2 * p;
-  const f = Math.max(3, Math.min(tw / 6.3, ch * 0.2)), f2 = Math.max(2.2, f * 0.35);
+  const fEtd = Math.max(4, Math.min(tw / (q.etd === SEM_ETD ? 5.1 : 3.6), ch * 0.3));      // horário em destaque
+  const f = Math.max(2.5, Math.min(tw / Math.max(7, String(q.codigo).length * .65), ch * 0.1));           // código do QR
+  const f2 = Math.max(2.2, f * 0.45);                          // textos pequenos
+  const etd = q.etd || 'LIVRE';
   const rot = etqCfg.pais ? `transform:translateX(${W}mm) rotate(90deg);transform-origin:0 0;` : '';
   return `<div class="etq-pag" style="width:${W}mm;height:${H}mm">
     <div class="etq-cont" style="width:${cw}mm;height:${ch}mm;flex-direction:${deitado ? 'row' : 'column'};${rot}">
       <div style="width:${qr.toFixed(1)}mm;height:${qr.toFixed(1)}mm">${QRGenerator.renderSVG(q.codigo, '100%')}</div>
       <div class="etq-txt">
-        <small style="font-size:${f2.toFixed(1)}mm">QR VAZIO — BUFFER</small>
+        <small style="font-size:${f2.toFixed(1)}mm">BUFFER SP04 • ${ehMisto(q) ? 'MISTO' : 'ETD'}</small>
+        <div class="etq-etd" style="font-size:${fEtd.toFixed(1)}mm">${esc(etd)}</div>
         <b style="font-size:${f.toFixed(1)}mm">${esc(q.codigo)}</b>
-        <small style="font-size:${f2.toFixed(1)}mm">${esc(q.criadoEm)}</small>
       </div>
     </div></div>`;
 }
 
-function imprimirVazios() {
+function imprimirLista(lista, textoVazio) {
   lerEtqCfg();
-  const vazios = bancoQRs.filter(q => q.status === 'VAZIO');
-  if (!vazios.length) { bip(false); return msg('erro', 'Nenhum QR Code vazio para imprimir.'); }
+  if (!lista.length) { bip(false); return msg('erro', textoVazio); }
   $('#pageStyle').textContent = `@media print{@page{size:${etqCfg.larg}mm ${etqCfg.alt}mm;margin:0}}`;
-  $('#print').innerHTML = vazios.map(htmlEtq).join('');
+  $('#print').innerHTML = lista.map(htmlEtq).join('');
   setTimeout(() => window.print(), 100);
 }
 
+function imprimirHorario() {
+  const lista = qrsDaSelecao();
+  imprimirLista(lista, `Nenhum QR Code disponível do horário ${etdQrSel}. Gere primeiro.`);
+}
+
+function imprimirVazios() {
+  const lista = [...disponiveis()].sort((a, b) => ordemEtd(a) - ordemEtd(b));
+  imprimirLista(lista, 'Nenhum QR Code disponível para imprimir.');
+}
+
 function renderQRs() {
-  const vazios = bancoQRs.filter(q => q.status === 'VAZIO');
-  $('#areaImpressao').innerHTML = vazios.length
-    ? vazios.map(htmlEtq).join('')
-    : '<p class="vazio-txt">Nenhum QR Code vazio disponível.</p>';
+  renderEtdQr();
+  const doHorario = qrsDaSelecao();
+  $('#areaImpressao').innerHTML = doHorario.length
+    ? doHorario.map(htmlEtq).join('')
+    : `<p class="vazio-txt">Nenhum QR Code disponível do horário ${esc(etdQrSel)}.</p>`;
 
   $('#tbQrs').innerHTML = bancoQRs.length
     ? bancoQRs.map(q => {
         const cls = q.status === 'VAZIO' ? 'vazio' : q.status === 'DIRECIONADO' ? 'direcionado' : q.status === 'PERDIDO' ? 'perdido' : 'buffer';
+        const statusTxt = q.status === 'VAZIO' ? 'DISPONÍVEL' : q.status;
         return `<tr>
           <td><b>${esc(q.codigo)}</b></td>
-          <td><span class="tag ${cls}">${esc(q.status)}</span></td>
+          <td><b>${esc(ehMisto(q) ? rotuloEtd(q) : (q.etd || 'LIVRE'))}</b></td>
+          <td><span class="tag ${cls}">${esc(statusTxt)}</span></td>
           <td>${esc(q.criadoEm)}</td>
           <td>${esc(q.detalhe)}</td>
           <td>${q.status === 'VAZIO' ? `<button type="button" class="btn vm peq" onclick="apagarQR('${esc(q.codigo)}')">Apagar</button>` : '-'}</td>
         </tr>`;
       }).join('')
-    : '<tr><td colspan="5" class="vazio-txt">Nenhum QR Code cadastrado.</td></tr>';
+    : '<tr><td colspan="6" class="vazio-txt">Nenhum QR Code cadastrado.</td></tr>';
 }
 
 /* ---------- ABA 5: CONSULTAS ---------- */
@@ -1474,35 +1738,35 @@ function executarConsulta() {
   const cards = [];
 
   bancoPallets.forEach(p => {
-    const matchPallet = !termo || p.qrCode.includes(termo) || p.destino.includes(termo) || p.etd.includes(termo) || p.status.includes(termo);
+    const matchPallet = !termo || p.qrCode.includes(termo) || p.destino.includes(termo) || rotuloEtd(p).includes(termo);
     const matchTotes = p.totes.filter(t => t === termo || t.slice(-3) === termo || t.includes(termo));
     if (matchPallet || matchTotes.length) {
       const totesExibir = termo && !matchPallet ? matchTotes : p.totes;
       const cls = p.status.includes('PERDIDO') ? 'perdido' : p.status === 'DIRECIONADO' ? 'direcionado' : 'buffer';
       const pendTag = p.pendenteSync ? '<span class="tag buffer">PENDENTE SYNC</span>' : '';
-      cards.push(`
+      cards.push({ ts: p.ts || "", html: `
         <div class="res-card ${cls}">
           <div class="resumo-topo" style="margin-bottom:6px">
             <div><span class="tag azul">PALLET / QR: ${esc(p.qrCode)}</span> ${pendTag}</div>
             <span class="tag ${cls}">DESTINO / STATUS: ${esc(p.destino)}</span>
           </div>
           <div class="res-grid">
-            <div class="res-dado"><span>Horário (ETD)</span><b>${esc(p.etd)}</b></div>
+            <div class="res-dado"><span>Horário (ETD)</span><b>${esc(rotuloEtd(p))}</b></div>
             <div class="res-dado"><span>Situação</span><b>${esc(p.status)}</b></div>
             <div class="res-dado"><span>Atualizado em</span><b>${esc(p.atualizadoEm)}</b></div>
           </div>
           <div style="margin-top:10px;padding-top:8px;border-top:1px solid #e5e5e5;font-size:13px;word-break:break-all">
             <span style="color:var(--sub)">Totes:</span>
-            <b style="font-family:monospace">${totesExibir.length ? esc(totesExibir.join(', ')) : 'Nenhuma tote registrada'}</b>
+            <b style="font-family:monospace">${totesExibir.length ? esc(totesExibir.map(t => ehMisto(p) ? `${t} (${p.etdsTotes?.[t] || SEM_ETD})` : t).join(', ')) : 'Nenhuma tote registrada'}</b>
           </div>
-        </div>`);
+        </div>` });
     }
   });
 
   bancoSoltas.forEach(s => {
     const match = !termo || s.tote === termo || s.tote.slice(-3) === termo || s.tote.includes(termo) || s.destino.includes(termo) || s.etd.includes(termo);
     if (match) {
-      cards.push(`
+      cards.push({ ts: s.ts || "", html: `
         <div class="res-card direcionado">
           <div class="resumo-topo" style="margin-bottom:6px">
             <span class="tag azul">TOTE SOLTA: ${esc(s.tote)}</span>
@@ -1513,20 +1777,20 @@ function executarConsulta() {
             <div class="res-dado"><span>Registrado em</span><b>${esc(s.criadoEm)}</b></div>
             <div class="res-dado"><span>Operador</span><b>${esc(s.operador || '-')}</b></div>
           </div>
-        </div>`);
+        </div>` });
     }
   });
 
   cont.innerHTML = cards.length
-    ? cards.join('')
+    ? cards.sort(porData).map(c => c.html).join('')
     : `<p class="vazio-txt">Nenhum resultado encontrado${termo ? ` para "${esc(termo)}"` : ''}.</p>`;
 }
 
 function exportarCSV() {
   if (!bancoPallets.length && !bancoSoltas.length) return msg('erro', 'Nenhum registro para exportar.');
-  const linhas = [['Tipo', 'Codigo_QR_ou_Tote', 'ETD', 'Status', 'Destino', 'Data_Hora', 'Operador', 'Totes_Vinculadas']];
-  bancoPallets.forEach(p => linhas.push(['PALLET', p.qrCode, p.etd, p.status, p.destino, p.atualizadoEm || p.criadoEm, p.operador, p.totes.join(', ')]));
-  bancoSoltas.forEach(s => linhas.push(['TOTE_SOLTA', s.tote, s.etd, 'DIRECIONADA', s.destino, s.criadoEm, s.operador, s.tote]));
+  const linhas = [['Tipo', 'Codigo_QR_ou_Tote', 'ETD', 'Status', 'Destino', 'Data_Hora', 'Operador', 'Totes_Vinculadas', 'Tipo_Pallet', 'ETDs_das_Totes']];
+  bancoPallets.forEach(p => linhas.push(['PALLET', p.qrCode, p.etd, p.status, p.destino, p.atualizadoEm || p.criadoEm, p.operador, p.totes.join(', '), ehMisto(p) ? 'MISTO' : 'NORMAL', ehMisto(p) ? p.totes.map(t => `${t}: ${p.etdsTotes?.[t] || SEM_ETD}`).join(', ') : '']));
+  bancoSoltas.forEach(s => linhas.push(['TOTE_SOLTA', s.tote, s.etd, 'DIRECIONADA', s.destino, s.criadoEm, s.operador, s.tote, '', '']));
   const csv = '\ufeff' + linhas.map(l => l.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -1570,9 +1834,181 @@ renderPendentesPalletBanner();
 calcularProximoEtd();
 setInterval(calcularProximoEtd, 1000);
 renderOperacao();
+renderDirecionamento();
 sincronizarTudo(false).then(ok => {
   if (!ok) msg('erro', `Sem conexão com o Grid: ${ultimoErro ? ultimoErro.message : ''}. Veja a aba 6. Config.`);
 });
+</script>
+<script>
+/* Grid: only allow approved Grid domains to open unsandboxed tabs */
+(function(){
+  var allowedHosts = ["figma.com", "www.figma.com", "furydocs.io", "zeroheight.com", "google.com", "docs.google.com", "meet.google.com", "grid.adminml.com", "grid-artifacts.adminml.com", "mercadolibre.atlassian.net", "mercadolibre-opsgenie.atlassian.net", "app.datadoghq.com", "grafana-service.furycloud.io", "web.furycloud.io", "nasdaq-meli.app.opsgenie.com", "meli.enterprise.slack.com"];
+  var allowedSuffixes = [".adminml.com", ".atlassian.net", ".google.com", ".furycloud.io", ".melioffice.com", ".melisystems.com"];
+  var allowedPathPrefixes = {"github.com": ["/melisource/"], "www.github.com": ["/melisource/"], "reclameaqui.com.br": ["/empresa/mercado-pago/"], "www.reclameaqui.com.br": ["/empresa/mercado-pago/"]};
+  function normalizeUrl(rawUrl){
+    try {
+      return new URL(String(rawUrl || ""), window.location.href);
+    } catch (_err) {
+      return null;
+    }
+  }
+  function isAllowedUrl(rawUrl){
+    var parsed = normalizeUrl(rawUrl);
+    if(!parsed) return false;
+    if(parsed.protocol === "slack:") return true;
+    if(parsed.protocol !== "https:") return false;
+    var h = (parsed.hostname || "").toLowerCase();
+    if(!h) return false;
+    if(allowedHosts.indexOf(h) !== -1) return true;
+    for(var i = 0; i < allowedSuffixes.length; i++){
+      var s = allowedSuffixes[i];
+      if(h === s.slice(1) || (h.length > s.length && h.slice(-s.length) === s)) return true;
+    }
+    var pathPrefixes = allowedPathPrefixes[h];
+    if(pathPrefixes){
+      var p = parsed.pathname || "/";
+      for(var j = 0; j < pathPrefixes.length; j++){
+        if(p.slice(0, pathPrefixes[j].length) === pathPrefixes[j]) return true;
+      }
+    }
+    return false;
+  }
+  function requestParentPopup(rawUrl){
+    var parsed = normalizeUrl(rawUrl);
+    if(!parsed || !window.parent || window.parent === window) return false;
+    try {
+      window.parent.postMessage({type: "grid-open-safe-popup", url: parsed.href}, window.location.origin);
+      return true;
+    } catch (_err) {
+      return false;
+    }
+  }
+  /* Open synchronously from the parent window, inside the click's call stack, so
+     the browser keeps the transient user activation (a click in a same-origin
+     child propagates activation to its ancestors). Forwarding via postMessage
+     runs window.open in an async handler, which popup blockers reject.
+     We deliberately open WITHOUT the "noopener" feature: with it the browser
+     returns null even on success, so a genuinely blocked popup would be
+     indistinguishable from a successful one. Instead we detect a real block via a
+     null handle and sever the opener ourselves.
+     Returns true only when a tab actually opened; false when there is no
+     accessible parent, the call throws (opaque/cross-origin), or the popup was
+     blocked — the caller then lets the native target="_blank" run.
+     SECURITY: rawUrl is always gated by isAllowedUrl() first, and popup.opener is
+     nulled to prevent reverse tabnabbing (equivalent guarantee to "noopener"). */
+  function openInParent(rawUrl){
+    if(!window.parent || window.parent === window) return false;
+    var parsed = normalizeUrl(rawUrl);
+    if(!parsed) return false;
+    try {
+      var popup = window.parent.open(parsed.href, "_blank");
+      if(!popup) return false;
+      try { popup.opener = null; } catch (_e) {}
+      return true;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  document.addEventListener("click", function(event){
+    var target = event.target;
+    var anchor = target && target.closest ? target.closest("a[href]") : null;
+    if(!anchor) return;
+    var href = anchor.getAttribute("href") || "";
+    if(!href || href.charAt(0) === "#") return;
+    var opensNewTab = anchor.target === "_blank" || event.ctrlKey || event.metaKey || event.button === 1;
+    if(!opensNewTab) return;
+    // SECURITY: only allowlisted destinations may escape the sandbox.
+    if(!isAllowedUrl(href)) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    /* Open a clean tab from the unsandboxed parent, within the click gesture.
+       Suppress the native navigation ONLY when the parent open actually
+       succeeded; otherwise (no parent, cross-origin, or popup blocked) let the
+       native target="_blank" proceed so the allowed link still opens. We do NOT
+       fall back to the async postMessage bridge here: by the time it runs the
+       user activation is gone, so it cannot reopen a blocked popup — it would
+       just swallow the click and leave the link dead. */
+    if(openInParent(href)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+
+  var nativeOpen = window.open;
+  window.open = function(rawUrl, target, features){
+    if(!isAllowedUrl(rawUrl)) return null;
+    if(openInParent(rawUrl)) return null;
+    if(requestParentPopup(rawUrl)) return null;
+    return nativeOpen ? nativeOpen.call(window, normalizeUrl(rawUrl).href, target, features) : null;
+  };
+})();
+</script>
+<script>
+/* Grid: sync iframe URL mutations to parent address bar */
+(function(){
+  function notifyParent(search, hash){
+    if(!window.parent || window.parent === window) return;
+    try{
+      window.parent.postMessage(
+        {type:"grid-url-sync", search:search, hash:hash},
+        window.location.origin
+      );
+    }catch(_){}
+  }
+  function parseAndNotify(url){
+    try{
+      var p = new URL(String(url), window.location.href);
+      notifyParent(p.search, p.hash);
+    }catch(_){}
+  }
+  var _push = history.pushState.bind(history);
+  var _replace = history.replaceState.bind(history);
+  history.pushState = function(state, title, url){
+    _push(state, title, url);
+    if(url != null) parseAndNotify(url);
+  };
+  history.replaceState = function(state, title, url){
+    _replace(state, title, url);
+    if(url != null) parseAndNotify(url);
+  };
+  window.addEventListener("hashchange", function(){
+    notifyParent(window.location.search, window.location.hash);
+  });
+})();
+</script>
+<script>
+/* Tela cheia nativa, sem alterar o estado da operação. */
+(() => {
+  const botao = document.getElementById('btnTelaCheia');
+  const raiz = document.documentElement;
+  const ativa = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const atualizar = () => {
+    botao.textContent = ativa() ? 'Sair da tela cheia' : '⛶ Tela cheia';
+    botao.setAttribute('aria-pressed', String(ativa()));
+  };
+  document.addEventListener('fullscreenchange', atualizar);
+  document.addEventListener('webkitfullscreenchange', atualizar);
+  botao.addEventListener('click', async () => {
+    try {
+      const alvo = ativa() ? document : raiz;
+      const acao = ativa() ? (document.exitFullscreen || document.webkitExitFullscreen) : (raiz.requestFullscreen || raiz.webkitRequestFullscreen);
+      if (!acao) throw new Error('Tela cheia indisponível');
+      await acao.call(alvo);
+      atualizar();
+    } catch (e) {
+      msg('info', 'Tela cheia indisponível neste navegador ou no modo incorporado do Grid. Tente abrir o app em uma aba própria.');
+    }
+    const aba = document.querySelector('.aba.ativa');
+    if (aba) {
+      const campo = [...aba.querySelectorAll('#inputTote, #inputQrFechar, #inputQrDirecionar, #inputToteSolta')].find(el => el.getClientRects().length);
+      if (campo) focoColetor('#' + campo.id);
+    }
+  });
+  atualizar();
+})();
 </script>
 </body>
 </html>
