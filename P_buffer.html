@@ -228,6 +228,14 @@
   .kpi-perdido { border-left-color: var(--vm); }
   .kpi-perdido b { color: var(--vm); }
   .dica-bipagem { margin: 4px 0 10px; font-size: 12px; color: var(--sub); }
+  .lista-pallets-buffer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; max-height: 480px; overflow-y: auto; padding: 2px; }
+  .pallet-buffer-card { border: 1px solid #e0e0e0; border-left: 4px solid var(--lr); border-radius: 6px; padding: 12px; background: #fafafa; overflow-wrap: anywhere; }
+  .pallet-buffer-card .resumo-topo { margin-bottom: 8px; }
+  .pallet-buffer-card details { margin: 10px 0; font-size: 13px; }
+  .pallet-buffer-card summary { cursor: pointer; color: var(--az-hv); font-weight: bold; }
+  .pallet-buffer-card ul { padding-left: 20px; margin: 8px 0; max-height: 180px; overflow-y: auto; }
+  .pallet-buffer-card li { padding: 3px 0; font-family: monospace; }
+  .pallet-buffer-card .btn { width: 100%; }
   #tbPalletsPerdidos td:nth-child(3) { min-width: 150px; overflow-wrap: anywhere; }
   #direcionamento .table-wrap th { position: sticky; top: 0; z-index: 1; }
 
@@ -328,6 +336,21 @@
 
   label { display: block; font-size: 13px; font-weight: bold; margin: 10px 0 4px; color: var(--sub); }
 
+  /* Treinamento operacional */
+  .treino-intro { border-top: 5px solid var(--am); }
+  .treino-intro h2 { font-size: 22px; }
+  .treino-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap:12px; margin-bottom:16px; }
+  .treino-grid .card { margin:0; }
+  .treino-grid h2 { display:flex; align-items:center; gap:8px; }
+  .treino-num { display:inline-flex; flex:none; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:var(--az); color:#fff; font-size:14px; }
+  .treino-grid ol, .treino-grid ul { margin:8px 0; padding-left:22px; line-height:1.55; font-size:14px; }
+  .treino-grid li + li { margin-top:5px; }
+  .treino-aviso { background:#fff4d6; border-left:4px solid var(--lr); padding:12px; border-radius:6px; font-size:14px; line-height:1.5; margin:10px 0; }
+  .treino-check { display:flex; align-items:flex-start; gap:10px; padding:10px; border:1px solid #e5e5e5; border-radius:6px; margin:8px 0; font-size:14px; font-weight:normal; color:var(--tx); line-height:1.4; cursor:pointer; }
+  .treino-check input { flex:none; width:19px; height:19px; margin:0; accent-color:var(--az); }
+  .treino-status { font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+  #btnConcluirTreinamento:disabled { opacity:.5; cursor:not-allowed; }
+
   @media print {
     html, body { width: auto; max-width: none; overflow: visible; background: #fff; }
     body > *:not(#print) { display: none !important; }
@@ -371,6 +394,7 @@
     <button type="button" data-aba="qrcode">4. QR Codes</button>
     <button type="button" data-aba="consulta">5. Consultas</button>
     <button type="button" data-aba="config">6. Config</button>
+    <button type="button" data-aba="treinamento" id="btnAbaTreinamento">7. Treinamento</button>
   </nav>
 </header>
 
@@ -471,6 +495,7 @@
     </div>
     <div id="boxUltimoQrMisto" class="card hidden">
       <h2>Último QR misto criado nesta sessão</h2>
+      <p class="treino-aviso"><b>Impressão somente pelo notebook.</b> Não imprima etiquetas pelo coletor.</p>
       <div class="linha"><b id="lblUltimoQrMisto"></b><button type="button" class="btn vd" onclick="imprimirUltimoQrMisto()">Imprimir etiqueta</button></div>
       <div id="previewUltimoQrMisto" class="grid-etiquetas"></div>
     </div>
@@ -494,39 +519,24 @@
     <div class="card">
       <div class="resumo-topo">
         <div>
-          <h2 style="margin-bottom:2px">Totes aguardando no Buffer</h2>
-          <span style="font-size:13px;color:var(--sub)">Todas as totes de pallets fechados ainda no buffer, inclusive pendentes neste aparelho.</span>
+          <h2 style="margin-bottom:2px">Pallets no Buffer</h2>
+          <span style="font-size:13px;color:var(--sub)">Consulte os pallets fechados ainda no buffer, inclusive pendentes neste aparelho. Marque como perdido somente após conferir o QR.</span>
         </div>
         <div class="resumo-topo" style="margin-bottom:0">
           <button type="button" class="btn peq" onclick="sincronizarTudo(true)">Atualizar Grid</button>
-          <div class="kpi-total"><span>Totes no Buffer</span><b id="totalTotesDirecionamento">0</b></div>
+          <div class="kpi-total"><span>Pallets no Buffer</span><b id="totalPalletsDirecionamento">0</b></div>
         </div>
       </div>
-      <input type="search" id="filtroTotesBuffer" placeholder="Filtrar por tote, QR ou ETD..." style="width:100%;margin-bottom:10px" autocomplete="off" aria-label="Filtrar totes no buffer">
-      <div class="table-wrap" style="max-height:420px;overflow-y:auto">
-        <table>
-          <thead><tr><th>Tote / Caixa</th><th>QR do Pallet</th><th>ETD</th><th>Status</th></tr></thead>
-          <tbody id="tbTotesBuffer"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Ocorrência: Pallet Não Registrado / Perdido</h2>
-      <p style="font-size:14px;color:var(--sub);margin:0 0 10px 0">
-        Registre caso alguém retire ou direcione um pallet sem avisar a equipe do Buffer.
-      </p>
-      <div class="linha">
-        <input type="text" id="inputQrPerdido" enterkeyhint="done" placeholder="Informe ou bipe o código do pallet / QR..." autocomplete="off">
-        <button type="button" class="btn vm" onclick="marcarPerdido()">Pallet Não Registrado / Perdido</button>
-      </div>
+      <input type="search" id="filtroPalletsBuffer" placeholder="Filtrar por QR, ETD ou tote..." style="width:100%;margin-bottom:10px" autocomplete="off" aria-label="Filtrar pallets no buffer">
+      <div id="msgPalletBuffer" class="msg" role="status" aria-live="polite"></div>
+      <div id="listaPalletsBuffer" class="lista-pallets-buffer"></div>
     </div>
 
     <div class="card">
       <div class="resumo-topo">
         <div>
           <h2 style="margin-bottom:2px">Pallets Perdidos</h2>
-          <span style="font-size:13px;color:var(--sub)">Ocorrências em aberto. Não entram na contagem nem na lista de totes do buffer.</span>
+          <span style="font-size:13px;color:var(--sub)">Ocorrências em aberto. Não entram na contagem nem na lista de pallets do buffer.</span>
         </div>
         <div class="kpi-total kpi-perdido"><span>Pallets Perdidos</span><b id="totalPalletsPerdidos">0</b></div>
       </div>
@@ -573,6 +583,7 @@
   <section id="qrcode" class="aba">
     <div class="card">
       <h2>Gerar e Imprimir QR Codes por Horário (ETD)</h2>
+      <p class="treino-aviso"><b>Impressão de etiquetas somente pelo notebook.</b> Selecione manualmente o campo de texto antes de digitar ou colar códigos.</p>
       <p style="font-size:14px;color:var(--sub);margin:0 0 6px 0">
         Escolha o horário ou <b>PALLET MISTO</b>, gere os QR Codes e imprima. Para QR misto, confirme um ETD ou escolha sem horário. A etiqueta identifica o tipo e o horário.
       </p>
@@ -638,11 +649,70 @@
       <input id="cfgDoc" type="text" style="width:100%">
       <label>Operador (LDAP)</label>
       <input id="cfgOperador" type="text" style="width:100%">
+      <p class="dica-bipagem">Quando conectado, o operador é identificado pela sessão do Grid. O treinamento é registrado para esse LDAP, não para o aparelho.</p>
       <div class="linha" style="margin-top:14px">
         <button type="button" class="btn vd" id="btnSalvarCfg">Salvar e conectar</button>
         <button type="button" class="btn" id="btnSyncNow">Sincronizar agora</button>
       </div>
       <div id="msgCfg" class="msg" style="margin-top:12px"></div>
+    </div>
+  </section>
+  <!-- ABA 7: TREINAMENTO -->
+  <section id="treinamento" class="aba" aria-labelledby="tituloTreinamento">
+    <div class="card treino-intro">
+      <div class="resumo-topo"><h2 id="tituloTreinamento" style="margin:0">Treinamento operacional — Buffer Pallets SP04</h2><span id="tagTreinamento" class="tag vazio">VERIFICANDO</span></div>
+      <p style="font-size:14px;line-height:1.5">Conheça o fluxo de montagem, direcionamento, rastreio e impressão de etiquetas antes de iniciar a operação. Este treinamento pode ser consultado novamente a qualquer momento.</p>
+      <div class="barra-status treino-status" aria-live="polite"><div><b>LDAP:</b> <span id="ldapTreinamento">Verificando sessão do Grid...</span><br><span id="statusTreinamento">Aguardando sincronização.</span></div><button type="button" class="btn peq" onclick="sincronizarTudo(true)">Verificar Grid</button></div>
+      <div class="treino-aviso"><b>Regras importantes:</b> a impressão de etiquetas é feita somente pelo notebook. No notebook, selecione manualmente o campo de texto antes de bipar, digitar ou colar um código. Confirme que o cursor está no campo correto. No coletor, o foco automático facilita a bipagem sem teclado virtual. Se o campo não estiver selecionado, toque nele manualmente (o teclado poderá abrir).</div>
+    </div>
+    <div class="treino-grid">
+      <article class="card"><h2><span class="treino-num">1</span> Montagem no Buffer</h2><ol>
+        <li>Abra <b>Buffer</b> e selecione o horário (ETD) do pallet.</li>
+        <li>Confirme o foco no campo de bipagem e bipe uma tote por vez. Confira o código e a quantidade registrada.</li>
+        <li>Se uma tote já estiver no pallet atual ou em outro pallet no Buffer, o sistema bloqueia a duplicidade.</li>
+        <li>Selecione <b>Fechar Pallet</b> e bipe o QR disponível do mesmo horário. Confirme o vínculo e aguarde a mensagem de sucesso.</li>
+        <li>Se estiver offline, o pallet fechado pode ficar pendente neste aparelho. Confira a sincronização quando a conexão voltar.</li>
+      </ol></article>
+      <article class="card"><h2><span class="treino-num">2</span> Pallet misto</h2><ol>
+        <li>Na montagem, selecione <b>PALLET MISTO</b> para totes de horários diferentes.</li>
+        <li>Se souber o ETD das próximas totes, selecione-o antes de bipar. O horário permanece selecionado até ser alterado.</li>
+        <li>Ao fechar, confirme o ETD mais próximo sugerido entre os informados, confirme outro horário ou escolha <b>Manter sem horário</b> se necessário. O app não descobre o ETD apenas pelo código da tote.</li>
+        <li>Crie o QR misto e feche o pallet, ou use um QR misto disponível com o mesmo ETD confirmado. Imprima a etiqueta pelo notebook.</li>
+      </ol></article>
+      <article class="card"><h2><span class="treino-num">3</span> Direcionar pallets</h2><ol>
+        <li>Abra <b>Direcionar</b> e selecione o Infeed ou PMO correto.</li>
+        <li>Confirme o foco no campo e bipe o QR do pallet, não o código de uma tote.</li>
+        <li>Confira a mensagem de sucesso e o destino. O pallet deixa a lista de pallets no Buffer após o direcionamento.</li>
+        <li>As totes direcionadas ficam livres para uma nova montagem quando voltarem a circular pelo CAD, preservando o histórico.</li>
+      </ol></article>
+      <article class="card"><h2><span class="treino-num">4</span> Totes soltas</h2><ol>
+        <li>Use <b>Totes Soltas</b> quando não houver tempo de montar um pallet.</li>
+        <li>Escolha Bancada, Shipping, Infeed, PMO ou informe o destino manual. Selecione o ETD quando necessário.</li>
+        <li>Confirme o campo de texto selecionado e bipe cada tote individualmente. Confira o destino e a confirmação de registro.</li>
+      </ol></article>
+      <article class="card"><h2><span class="treino-num">5</span> Pallets perdidos e consultas</h2><ol>
+        <li>Em <b>Direcionar</b>, localize o pallet na área <b>Pallets no Buffer</b>. Você pode pesquisar pelo QR, ETD ou código de uma tote e abrir a lista de totes vinculadas.</li>
+        <li>Se o pallet tiver sido retirado sem registro, confira o QR, toque em <b>Marcar como perdido</b> no próprio pallet e confirme a ocorrência. Ele será transferido para Pallets Perdidos, sairá da contagem do Buffer e suas totes ficarão livres para nova montagem.</li>
+        <li>Em <b>Consultas</b>, pesquise pelo código da tote, últimos três números, QR ou destino. Confira os registros mais recentes e o histórico.</li>
+      </ol></article>
+      <article class="card"><h2><span class="treino-num">6</span> QR Codes e impressão</h2><ol>
+        <li><b>Use somente o notebook para imprimir etiquetas.</b> Abra o app no notebook conectado à impressora.</li>
+        <li>Na aba <b>QR Codes</b>, selecione o ETD ou Pallet Misto, confirme o horário se necessário e gere a quantidade de QRs.</li>
+        <li>Selecione a impressão desejada. Confira tamanho da etiqueta, orientação, margens e escala conforme a configuração da impressora.</li>
+        <li>Para QR misto criado no fechamento pelo notebook, use a opção de impressão do último QR criado. Se precisar de uma etiqueta pronta para uso no coletor, gere e imprima o QR misto disponível previamente no notebook. Confira a etiqueta antes de usar.</li>
+        <li>No notebook, clique manualmente no campo de texto antes de bipar, digitar ou colar códigos. No coletor, toque no campo se precisar abrir o teclado.</li>
+      </ol></article>
+    </div>
+    <div class="card">
+      <h2>Confirmação de treinamento</h2>
+      <p style="font-size:14px;line-height:1.5">Marque os itens abaixo após ler e compreender as orientações. A conclusão será registrada no Grid para o LDAP autenticado, com data e hora.</p>
+      <div id="checklistTreinamento">
+        <label class="treino-check"><input type="checkbox" id="treinoCheck1">Entendi como montar e fechar pallets normais e mistos, incluindo a confirmação do ETD.</label>
+        <label class="treino-check"><input type="checkbox" id="treinoCheck2">Entendi como direcionar pallets e totes soltas, registrar perdas e consultar o histórico.</label>
+        <label class="treino-check"><input type="checkbox" id="treinoCheck3">Entendi que a impressão de etiquetas é somente pelo notebook e que devo selecionar manualmente o campo de texto no notebook antes de bipar, digitar ou colar códigos.</label>
+      </div>
+      <div class="linha" style="margin-top:14px"><button type="button" class="btn vd" id="btnConcluirTreinamento" disabled>Concluir treinamento</button><button type="button" class="btn cz" id="btnVoltarTreinamento">Ir para Buffer</button></div>
+      <p id="retornoTreinamento" class="treino-status" role="status"></p>
     </div>
   </section>
 </main>
@@ -818,6 +888,79 @@ let proximoEtdAtual = null;
 let gridConectado = false;
 let ultimoErro = null;
 let salvando = false;
+let ldapTreinamento = '';
+let identidadeTreinamento = '';
+let verificacaoTreinamento = false;
+let salvandoTreinamento = false;
+const VERSAO_TREINAMENTO = 1;
+const chaveTreinamento = ldap => 'training:' + encodeURIComponent(ldap);
+const ldapNormalizado = me => String(me?.ldap || me?.username || '').trim().toLowerCase();
+const checksTreinamento = () => [...document.querySelectorAll('#checklistTreinamento input')];
+function registroTreinamento() {
+  const r = estado[chaveTreinamento(ldapTreinamento)];
+  return ldapTreinamento && r?.ldap === ldapTreinamento && r?.concluido === true ? r : null;
+}
+function renderTreinamento() {
+  const registro = verificacaoTreinamento && registroTreinamento();
+  const tag = $('#tagTreinamento');
+  tag.className = 'tag ' + (registro ? 'direcionado' : verificacaoTreinamento ? 'buffer' : 'vazio');
+  tag.textContent = registro ? 'TREINADO' : verificacaoTreinamento ? 'PENDENTE' : 'NÃO VERIFICADO';
+  $('#ldapTreinamento').textContent = verificacaoTreinamento ? ldapTreinamento : 'Sessão não verificada';
+  $('#statusTreinamento').textContent = registro ? `Concluído em ${registro.concluidoEm || 'data não informada'}.` : verificacaoTreinamento ? 'Leia as orientações e confirme a conclusão.' : 'Conecte ao Grid para verificar o LDAP e registrar a conclusão.';
+  $('#btnAbaTreinamento').textContent = '7. Treinamento' + (verificacaoTreinamento && !registro ? ' •' : '');
+  checksTreinamento().forEach(c => { c.disabled = !!registro || salvandoTreinamento; if (registro) c.checked = true; });
+  $('#btnConcluirTreinamento').disabled = !verificacaoTreinamento || !!registro || salvandoTreinamento || !checksTreinamento().every(c => c.checked);
+  $('#btnConcluirTreinamento').textContent = registro ? 'Treinamento concluído' : salvandoTreinamento ? 'Registrando...' : 'Concluir treinamento';
+}
+function invalidarTreinamento() {
+  verificacaoTreinamento = false;
+  ldapTreinamento = '';
+  renderTreinamento();
+}
+function aplicarIdentidadeTreinamento(ldap, docId) {
+  if (!ldap || docId !== cfg.docId) { invalidarTreinamento(); return; }
+  const id = docId + '|' + ldap;
+  const novaIdentidade = identidadeTreinamento !== id;
+  if (novaIdentidade) {
+    checksTreinamento().forEach(c => c.checked = false);
+    $('#retornoTreinamento').textContent = '';
+  }
+  identidadeTreinamento = id;
+  ldapTreinamento = ldap;
+  verificacaoTreinamento = true;
+  renderTreinamento();
+  // Abrir apenas na primeira identificação ou troca de LDAP/documento, sem interromper a operação a cada sincronização.
+  if (novaIdentidade && !registroTreinamento()) abrirAba('treinamento');
+}
+async function concluirTreinamento() {
+  if (salvandoTreinamento || salvando || !verificacaoTreinamento || !checksTreinamento().every(c => c.checked)) return;
+  const ldap = ldapTreinamento, docId = cfg.docId;
+  salvandoTreinamento = true;
+  salvando = true;
+  renderTreinamento();
+  $('#retornoTreinamento').textContent = 'Verificando a sessão e registrando no Grid...';
+  try {
+    const atual = ldapNormalizado(await gridApi('/me'));
+    if (!atual || atual !== ldap || docId !== cfg.docId) {
+      invalidarTreinamento();
+      throw new Error('A sessão mudou. Verifique o LDAP no Grid e confirme novamente.');
+    }
+    await lerEstado();
+    if (docId !== cfg.docId || ldapTreinamento !== ldap) throw new Error('A sessão mudou. Verifique o Grid.');
+    if (!registroTreinamento()) await gravar({ [chaveTreinamento(ldap)]: { ldap, concluido: true, versao: VERSAO_TREINAMENTO, concluidoEm: agoraBR(), ts: agoraISO() } });
+    if (!registroTreinamento()) throw new Error('O Grid não confirmou o registro. Tente novamente.');
+    $('#retornoTreinamento').textContent = 'Treinamento registrado com sucesso para ' + ldap + '. Você já pode ir para o Buffer.';
+  } catch (e) {
+    $('#retornoTreinamento').textContent = 'Não foi possível confirmar o treinamento: ' + e.message;
+  } finally {
+    salvandoTreinamento = false;
+    salvando = false;
+    renderTreinamento();
+  }
+}
+checksTreinamento().forEach(c => c.addEventListener('change', renderTreinamento));
+$('#btnConcluirTreinamento').addEventListener('click', concluirTreinamento);
+$('#btnVoltarTreinamento').addEventListener('click', () => abrirAba('operacao'));
 
 const agoraBR = () => new Date().toLocaleString('pt-BR');
 const agoraISO = () => new Date().toISOString();
@@ -906,12 +1049,14 @@ function renderTudo() {
   renderQRs();
   renderSoltas();
   if ($('#consulta').classList.contains('ativa')) executarConsulta();
+  renderTreinamento();
 }
 
 async function sincronizarTudo(mostrarAviso = false) {
   if (!cfg.docId) {
     gridConectado = false;
     ultimoErro = new Error('Doc ID não encontrado. Abra o app pelo link do Grid (/d/ID/raw) ou informe na aba 6. Config.');
+    invalidarTreinamento();
     atualizarPillSync();
     if (mostrarAviso) msg('erro', ultimoErro.message);
     return false;
@@ -919,13 +1064,17 @@ async function sincronizarTudo(mostrarAviso = false) {
   try {
     await lerEstado();
     gridConectado = true;
-    if (!cfg.operador) {
-      try {
-        const me = await gridApi('/me');
-        cfg.operador = me.ldap || me.username || me.caller_id || me.user_id || me.email || '';
-        preencherCfg();
-      } catch (e) {}
-    }
+    // Não confiar no LDAP salvo no aparelho: verificar a sessão atual, inclusive em coletores compartilhados.
+    const docIdentidade = cfg.docId;
+    try {
+      const me = await gridApi('/me');
+      const ldap = ldapNormalizado(me);
+      if (docIdentidade === cfg.docId) {
+        if (ldap) { cfg.operador = ldap; preencherCfg(); }
+        else if (!cfg.operador) { cfg.operador = me.caller_id || me.user_id || me.email || ''; preencherCfg(); }
+        aplicarIdentidadeTreinamento(ldap, docIdentidade);
+      }
+    } catch (e) { invalidarTreinamento(); }
     if (palletsPendentesSync.length > 0) await sincronizarPalletsPendentes(false);
     salvarLocal();
     renderTudo();
@@ -934,6 +1083,7 @@ async function sincronizarTudo(mostrarAviso = false) {
   } catch (e) {
     gridConectado = false;
     ultimoErro = e;
+    invalidarTreinamento();
     atualizarPillSync();
     if (mostrarAviso) msg('erro', 'Sem conexão com o Grid: ' + e.message);
     return false;
@@ -1050,17 +1200,18 @@ function calcularProximoEtd() {
 }
 
 /* ---------- Navegação ---------- */
-document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('ativo', x === b));
-  document.querySelectorAll('.aba').forEach(s => s.classList.toggle('ativa', s.id === b.dataset.aba));
-  const aba = b.dataset.aba;
+function abrirAba(aba) {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('ativo', x.dataset.aba === aba));
+  document.querySelectorAll('.aba').forEach(s => s.classList.toggle('ativa', s.id === aba));
   if (aba === 'operacao') { renderOperacao(); sincronizarPalletsPendentes(false); }
   if (aba === 'direcionamento') { renderDestinos(); renderDirecionamento(); }
   if (aba === 'soltas') { renderSoltas(); focoColetor('#inputToteSolta'); }
   if (aba === 'qrcode') renderQRs();
   if (aba === 'consulta') executarConsulta();
   if (aba === 'config') preencherCfg();
-}));
+  if (aba === 'treinamento') { renderTreinamento(); window.scrollTo(0, 0); }
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => abrirAba(b.dataset.aba)));
 
 /* ---------- ABA 1: BUFFER ---------- */
 function renderContagem() {
@@ -1361,15 +1512,20 @@ function renderDestinos() {
 function renderDirecionamento() {
   const noBuffer = bancoPallets.filter(palletNoBuffer);
   const perdidos = bancoPallets.filter(palletPerdido);
-  const termo = $('#filtroTotesBuffer').value.trim().toUpperCase();
-  const totes = noBuffer.flatMap(p => p.totes.map(tote => ({ p, tote })));
-  const visiveis = totes.filter(({ p, tote }) => !termo || [tote, p.qrCode, rotuloEtd(p), p.etdsTotes?.[tote] || ''].some(v => String(v).toUpperCase().includes(termo)));
-  $('#totalTotesDirecionamento').textContent = totes.length;
-  $('#tbTotesBuffer').innerHTML = visiveis.length ? visiveis.map(({ p, tote }) => `<tr>
-    <td style="font-family:monospace"><b>${esc(tote)}</b></td>
-    <td>${esc(p.qrCode)}</td><td>${esc(rotuloEtd(p))}${ehMisto(p) ? `<small style="display:block">Tote: ${esc(p.etdsTotes?.[tote] || SEM_ETD)}</small>` : ''}</td>
-    <td><span class="tag buffer">${p.pendenteSync ? 'PENDENTE SYNC' : 'NO BUFFER'}</span></td>
-  </tr>`).join('') : `<tr><td colspan="4" class="vazio-txt">${termo ? 'Nenhuma tote encontrada para o filtro.' : 'Nenhuma tote aguardando no buffer.'}</td></tr>`;
+  const termo = $('#filtroPalletsBuffer').value.trim().toUpperCase();
+  const lista = $('#listaPalletsBuffer');
+  const abertos = new Set([...lista.querySelectorAll('details[open]')].map(d => d.dataset.qr));
+  const visiveis = noBuffer.filter(p => !termo || [p.qrCode, rotuloEtd(p), ...p.totes, ...p.totes.map(t => p.etdsTotes?.[t] || '')].some(v => String(v).toUpperCase().includes(termo)));
+  $('#totalPalletsDirecionamento').textContent = noBuffer.length;
+  lista.innerHTML = visiveis.length ? visiveis.map(p => `<article class="pallet-buffer-card">
+    <div class="resumo-topo"><b style="font-family:monospace;font-size:16px">${esc(p.qrCode)}</b><span class="tag buffer">${p.pendenteSync ? 'PENDENTE SYNC' : 'NO BUFFER'}</span></div>
+    <div class="res-grid"><div class="res-dado"><span>ETD</span><b>${esc(rotuloEtd(p))}</b></div><div class="res-dado"><span>Quantidade de totes</span><b>${p.totes.length}</b></div></div>
+    <details data-qr="${esc(p.qrCode)}"${abertos.has(p.qrCode) ? ' open' : ''}>
+      <summary>Ver totes vinculadas (${p.totes.length})</summary>
+      ${p.totes.length ? `<ul>${p.totes.map(t => `<li>${esc(t)}${ehMisto(p) ? ` — ${esc(p.etdsTotes?.[t] || SEM_ETD)}` : ''}</li>`).join('')}</ul>` : '<p class="vazio-txt">Nenhuma tote registrada.</p>'}
+    </details>
+    <button type="button" class="btn vm" data-perder-qr="${esc(p.qrCode)}" aria-label="Marcar pallet ${esc(p.qrCode)} como perdido">Marcar como perdido</button>
+  </article>`).join('') : `<p class="vazio-txt">${termo ? 'Nenhum pallet encontrado para o filtro.' : 'Nenhum pallet aguardando no buffer.'}</p>`;
   $('#totalPalletsPerdidos').textContent = perdidos.length;
   $('#tbPalletsPerdidos').innerHTML = perdidos.length ? perdidos.map(p => `<tr>
     <td><b>${esc(p.qrCode)}</b></td><td>${esc(rotuloEtd(p))}</td>
@@ -1378,7 +1534,11 @@ function renderDirecionamento() {
     <td><span class="tag perdido">PERDIDO</span>${p.pendenteSync ? ' <span class="tag buffer">PENDENTE SYNC</span>' : ''}</td>
   </tr>`).join('') : '<tr><td colspan="5" class="vazio-txt">Nenhum pallet perdido registrado.</td></tr>';
 }
-$('#filtroTotesBuffer').addEventListener('input', renderDirecionamento);
+$('#filtroPalletsBuffer').addEventListener('input', renderDirecionamento);
+$('#listaPalletsBuffer').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-perder-qr]');
+  if (btn) marcarPerdido(btn.dataset.perderQr);
+});
 
 async function confirmarDirecionamento() {
   if (salvando) return;
@@ -1602,52 +1762,54 @@ async function apagarVaziosHorario() {
 }
 
 /* ---------- Ocorrências de pallet (aba Direcionar) ---------- */
-async function marcarPerdido() {
+async function marcarPerdido(qr) {
   if (salvando) return;
-  const inp = $('#inputQrPerdido');
-  const qr = inp.value.trim().toUpperCase();
-  inp.value = '';
-  if (!qr) { bip(false); return msg('erro', 'Informe ou bipe o código do pallet/QR.'); }
+  const aviso = (tipo, texto) => msg(tipo, texto, '#msgPalletBuffer');
+  const pallet = bancoPallets.find(p => p.qrCode === qr && palletNoBuffer(p));
+  if (!pallet) { bip(false); return aviso('erro', 'Este pallet não está mais no Buffer. Atualize a lista.'); }
+  if (!confirm(`Marcar o pallet ${qr} (ETD ${rotuloEtd(pallet)}, ${pallet.totes.length} tote(s)) como PERDIDO? Ele sairá do Buffer e suas totes ficarão livres para nova montagem.`)) return;
 
   const agora = agoraBR();
   const ocorrencia = { status: 'NÃO REGISTRADO / PERDIDO', destino: 'NÃO REGISTRADO / PERDIDO', atualizadoEm: agora };
   salvando = true;
   try {
-    // Se o pallet ainda está na fila local, preserve suas totes e o status ao sincronizar.
+    // Preserva o pallet local e suas totes até o envio ao Grid.
     const pend = palletsPendentesSync.find(p => p.qrCode === qr);
     if (pend && !estado['p:' + qr]) {
+      if (!palletNoBuffer(pend)) return aviso('erro', 'Este pallet não está mais no Buffer.');
       Object.assign(pend, ocorrencia);
       montarBancos();
       salvarLocal();
       renderTudo();
-      bip(false);
-      return msg('info', `Pallet ${qr} marcado como PERDIDO neste aparelho. A ocorrência será enviada ao Grid na sincronização.`);
+      bip(true);
+      return aviso('info', `Pallet ${qr} marcado como PERDIDO neste aparelho. A ocorrência será enviada ao Grid na sincronização.`);
     }
     await lerEstado();
     const atual = estado['p:' + qr];
+    // Não sobrescreve um pallet já direcionado ou perdido em outro aparelho.
+    if (!atual || !palletNoBuffer({ status: 'NO BUFFER', ...atual })) {
+      renderTudo();
+      bip(false);
+      return aviso('erro', `Pallet ${qr} não está mais no Buffer. A lista foi atualizada.`);
+    }
     const q = estado['q:' + qr];
-    const base = atual || { qrCode: qr, etd: q?.etd || 'SEM ETD', ...(q && ehMisto(q) ? { misto: true } : {}), totes: [], criadoEm: agora, operador: cfg.operador || '', ts: agoraISO() };
-    const patch = { ['p:' + qr]: { ...base, ...ocorrencia } };
+    const patch = { ['p:' + qr]: { ...atual, ...ocorrencia } };
     if (q) patch['q:' + qr] = { ...q, status: 'PERDIDO', detalhe: 'Não registrado / Perdido' };
     await gravar(patch);
     gridConectado = true;
     atualizarPillSync();
     renderTudo();
-    bip(false);
-    msg('erro', `Pallet ${qr} marcado como NÃO REGISTRADO / PERDIDO.`);
+    bip(true);
+    aviso('ok', `Pallet ${qr} marcado como PERDIDO. Consulte a lista de Pallets Perdidos.`);
   } catch (e) {
     if (!e.status) gridConectado = false;
     atualizarPillSync();
     bip(false);
-    msg('erro', 'Erro ao registrar ocorrência no Grid: ' + e.message);
+    aviso('erro', 'Erro ao registrar ocorrência no Grid: ' + e.message);
   } finally {
     salvando = false;
   }
 }
-
-$('#inputQrPerdido').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); marcarPerdido(); }
-});
 
 /* ---------- Etiquetas (tamanho real em mm + rotação) ---------- */
 const etqCfg = Object.assign({ larg: 100, alt: 150, pais: true }, lerJson('sp04_etq', {}));
@@ -1809,6 +1971,7 @@ $('#btnSalvarCfg').addEventListener('click', async () => {
   cfg.api = $('#cfgApi').value.trim() || location.origin;
   cfg.docId = $('#cfgDoc').value.trim();
   cfg.operador = $('#cfgOperador').value.trim();
+  invalidarTreinamento();
   salvarLocal();
   const ok = await sincronizarTudo(false);
   if (ok) msg('ok', 'Conectado ao Grid e sincronizado.' + (cfg.operador ? ' Operador: ' + cfg.operador : ''), '#msgCfg');
@@ -1817,7 +1980,7 @@ $('#btnSalvarCfg').addEventListener('click', async () => {
 
 $('#btnSyncNow').addEventListener('click', () => sincronizarTudo(true));
 
-window.addEventListener('online', () => sincronizarPalletsPendentes(true));
+window.addEventListener('online', () => sincronizarTudo(false));
 
 // atualiza dados de outros aparelhos a cada 20 s
 setInterval(() => {
@@ -1835,6 +1998,7 @@ calcularProximoEtd();
 setInterval(calcularProximoEtd, 1000);
 renderOperacao();
 renderDirecionamento();
+renderTreinamento();
 sincronizarTudo(false).then(ok => {
   if (!ok) msg('erro', `Sem conexão com o Grid: ${ultimoErro ? ultimoErro.message : ''}. Veja a aba 6. Config.`);
 });
