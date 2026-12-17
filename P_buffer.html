@@ -400,6 +400,7 @@
 
 <main>
   <div id="msg" class="msg"></div>
+  <div id="rfStatus" role="status" style="font-size:13px;color:#006b39;margin-bottom:8px">RF: aguardando seleção do campo</div>
 
   <!-- ABA 1: BUFFER -->
   <section id="operacao" class="aba ativa">
@@ -447,8 +448,8 @@
         <select id="etdProximasTotes" style="width:100%;margin-bottom:6px"></select>
         <p class="dica-bipagem" id="resumoMisto"></p>
       </div>
-      <input type="text" id="inputTote" inputmode="none" autocapitalize="off" spellcheck="false" class="scan-input" enterkeyhint="done" placeholder="Bipe a caixa (Tote) para este horário..." autocomplete="off">
-      <p class="dica-bipagem">Campo pronto para o coletor. Toque no campo para abrir o teclado.</p>
+      <input type="text" id="inputTote" inputmode="text" autocapitalize="off" spellcheck="false" class="scan-input" enterkeyhint="done" placeholder="Bipe a caixa (Tote) para este horário..." autocomplete="off">
+      <p class="dica-bipagem">O campo é selecionado automaticamente. Se o teclado abrir, feche-o pelo botão Voltar do coletor. Se a bipagem parar, toque no campo novamente.</p>
 
       <div class="table-wrap" style="max-height:240px;overflow-y:auto;margin-bottom:12px">
         <table style="min-width:300px">
@@ -488,7 +489,7 @@
         <p class="dica-bipagem">Ou bipe um QR misto disponível com o mesmo ETD confirmado. QR sem horário pode ser usado quando a opção sem horário for confirmada.</p>
       </div>
       <div class="linha" style="margin-bottom:10px">
-        <input type="text" id="inputQrFechar" inputmode="none" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Bipe ou cole o QR Code do horário..." autocomplete="off">
+        <input type="text" id="inputQrFechar" inputmode="text" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Bipe ou cole o QR Code do horário..." autocomplete="off">
         <button type="button" class="btn vd" onclick="confirmarFechamento()" id="btnConfirmarVinculo">Confirmar Vínculo</button>
       </div>
       <button type="button" class="btn cz peq" onclick="voltarBipagem()">← Voltar para bipagem</button>
@@ -510,10 +511,10 @@
       </p>
       <div class="grid-opcoes" id="gridDestinos"></div>
       <div class="linha">
-        <input type="text" id="inputQrDirecionar" inputmode="none" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Bipe ou cole o QR Code do pallet..." autocomplete="off">
+        <input type="text" id="inputQrDirecionar" inputmode="text" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Bipe ou cole o QR Code do pallet..." autocomplete="off">
         <button type="button" class="btn vd" onclick="confirmarDirecionamento()">Direcionar Pallet</button>
       </div>
-      <p class="dica-bipagem">Ao selecionar o destino, o campo fica pronto para o coletor. Toque no campo para abrir o teclado.</p>
+      <p class="dica-bipagem">Ao selecionar o destino, o campo recebe o foco. Se o teclado abrir, feche-o pelo botão Voltar do coletor. Se necessário, toque no campo novamente.</p>
     </div>
 
     <div class="card">
@@ -566,7 +567,8 @@
         </select>
       </div>
 
-      <input type="text" id="inputToteSolta" inputmode="none" autocapitalize="off" spellcheck="false" class="scan-input" enterkeyhint="done" placeholder="Bipe ou digite a tote solta e pressione Enter..." autocomplete="off">
+      <input type="text" id="inputToteSolta" inputmode="text" autocapitalize="off" spellcheck="false" class="scan-input" enterkeyhint="done" placeholder="Bipe ou digite a tote solta e pressione Enter..." autocomplete="off">
+      <p class="dica-bipagem">Selecione o destino e bipe. Se o teclado abrir, use Voltar para fechá-lo. Se necessário, toque no campo novamente.</p>
 
       <div class="table-wrap">
         <table>
@@ -634,7 +636,8 @@
       <p style="font-size:14px;color:var(--sub);margin:0 0 12px 0">
         Bipe ou digite o <b>código inteiro da tote</b>, os <b>3 últimos números</b> (ex: <code>742</code>), o <b>QR Code</b> ou o <b>destino</b>.
       </p>
-      <input type="text" id="inputConsulta" enterkeyhint="search" style="width:100%;margin-bottom:14px" placeholder="Ex: TOTE-50742, 742 ou BANCADA..." oninput="executarConsulta()" autocomplete="off">
+      <input type="text" id="inputConsulta" inputmode="text" autocapitalize="off" spellcheck="false" enterkeyhint="search" style="width:100%;margin-bottom:14px" placeholder="Ex: TOTE-50742, 742 ou BANCADA..." oninput="executarConsulta()" autocomplete="off">
+      <p class="dica-bipagem">Histórico do ciclo atual: registros encerrados são excluídos diariamente às 23:41 (Brasília). Pallets no Buffer permanecem.</p>
       <div id="listaResultados"></div>
     </div>
   </section>
@@ -656,6 +659,12 @@
       </div>
       <div id="msgCfg" class="msg" style="margin-top:12px"></div>
     </div>
+    <div class="card">
+      <h2>Limpeza diária — 23:41 (Brasília)</h2>
+      <p class="dica-bipagem">Exclui definitivamente registros encerrados do ciclo anterior, sem arquivamento. Mantém pallets no Buffer, montagens, pendências locais, QR disponíveis e treinamentos. Com o app fechado, executa na próxima sincronização.</p>
+      <div class="barra-status"><div><b>Última limpeza:</b> <span id="ultimaLimpeza">Ainda não verificada</span><br><span id="statusLimpeza" role="status"></span></div></div>
+      <p class="dica-bipagem">Descarte etiquetas de pallets já encerrados. Exporte o CSV antes da limpeza se precisar conservar algum registro.</p>
+    </div>
   </section>
   <!-- ABA 7: TREINAMENTO -->
   <section id="treinamento" class="aba" aria-labelledby="tituloTreinamento">
@@ -663,7 +672,7 @@
       <div class="resumo-topo"><h2 id="tituloTreinamento" style="margin:0">Treinamento operacional — Buffer Pallets SP04</h2><span id="tagTreinamento" class="tag vazio">VERIFICANDO</span></div>
       <p style="font-size:14px;line-height:1.5">Conheça o fluxo de montagem, direcionamento, rastreio e impressão de etiquetas antes de iniciar a operação. Este treinamento pode ser consultado novamente a qualquer momento.</p>
       <div class="barra-status treino-status" aria-live="polite"><div><b>LDAP:</b> <span id="ldapTreinamento">Verificando sessão do Grid...</span><br><span id="statusTreinamento">Aguardando sincronização.</span></div><button type="button" class="btn peq" onclick="sincronizarTudo(true)">Verificar Grid</button></div>
-      <div class="treino-aviso"><b>Regras importantes:</b> a impressão de etiquetas é feita somente pelo notebook. No notebook, selecione manualmente o campo de texto antes de bipar, digitar ou colar um código. Confirme que o cursor está no campo correto. No coletor, o foco automático facilita a bipagem sem teclado virtual. Se o campo não estiver selecionado, toque nele manualmente (o teclado poderá abrir).</div>
+      <div class="treino-aviso"><b>Regras importantes:</b> a impressão de etiquetas é feita somente pelo notebook. No notebook, selecione manualmente o campo de texto antes de bipar, digitar ou colar um código. Confirme que o cursor está no campo correto. No coletor (RF), o campo é selecionado automaticamente e o teclado pode abrir. Use Voltar para fechar o teclado, se desejar, e continue bipando enquanto o campo estiver ativo. Se a leitura parar ou o campo perder o foco, toque nele novamente.</div>
     </div>
     <div class="treino-grid">
       <article class="card"><h2><span class="treino-num">1</span> Montagem no Buffer</h2><ol>
@@ -693,14 +702,14 @@
       <article class="card"><h2><span class="treino-num">5</span> Pallets perdidos e consultas</h2><ol>
         <li>Em <b>Direcionar</b>, localize o pallet na área <b>Pallets no Buffer</b>. Você pode pesquisar pelo QR, ETD ou código de uma tote e abrir a lista de totes vinculadas.</li>
         <li>Se o pallet tiver sido retirado sem registro, confira o QR, toque em <b>Marcar como perdido</b> no próprio pallet e confirme a ocorrência. Ele será transferido para Pallets Perdidos, sairá da contagem do Buffer e suas totes ficarão livres para nova montagem.</li>
-        <li>Em <b>Consultas</b>, pesquise pelo código da tote, últimos três números, QR ou destino. Confira os registros mais recentes e o histórico.</li>
+        <li>Em <b>Consultas</b>, pesquise pelo código da tote, últimos três números, QR ou destino. O histórico encerrado é excluído diariamente às 23:41 (Brasília); os pallets no Buffer permanecem. Exporte o CSV antes desse horário se necessário.</li>
       </ol></article>
       <article class="card"><h2><span class="treino-num">6</span> QR Codes e impressão</h2><ol>
         <li><b>Use somente o notebook para imprimir etiquetas.</b> Abra o app no notebook conectado à impressora.</li>
         <li>Na aba <b>QR Codes</b>, selecione o ETD ou Pallet Misto, confirme o horário se necessário e gere a quantidade de QRs.</li>
         <li>Selecione a impressão desejada. Confira tamanho da etiqueta, orientação, margens e escala conforme a configuração da impressora.</li>
         <li>Para QR misto criado no fechamento pelo notebook, use a opção de impressão do último QR criado. Se precisar de uma etiqueta pronta para uso no coletor, gere e imprima o QR misto disponível previamente no notebook. Confira a etiqueta antes de usar.</li>
-        <li>No notebook, clique manualmente no campo de texto antes de bipar, digitar ou colar códigos. No coletor, toque no campo se precisar abrir o teclado.</li>
+        <li>No notebook, clique manualmente no campo de texto antes de bipar, digitar ou colar códigos. No coletor (RF), o foco é automático. Se desejar, use Voltar para fechar o teclado. Se a leitura parar ou o campo perder o foco, toque nele novamente.</li>
       </ol></article>
     </div>
     <div class="card">
@@ -728,31 +737,35 @@ const store = {
 };
 const lerJson = (k, def) => { try { return JSON.parse(store.get(k)) || def; } catch (e) { return def; } };
 
-/* Foco de coletor: campo editável, sem solicitar teclado virtual.
-   O toque direto libera a digitação manual, inclusive se já estiver focado. */
+/* Coletores (RF): foco nativo e entrada de texto convencional.
+   Nao bloquear a IME nem capturar teclas globalmente. O operador pode
+   fechar o teclado pelo botao Voltar; se a leitura parar, tocar no campo. */
+const camposRF = new Set(['inputTote', 'inputQrFechar', 'inputQrDirecionar', 'inputToteSolta', 'inputConsulta']);
+function campoRFVisivel(inp) {
+  return !!(inp && camposRF.has(inp.id) && !inp.disabled && inp.getClientRects().length && inp.closest('.aba.ativa'));
+}
+function atualizarRF() {
+  const el = $('#rfStatus');
+  if (!el) return;
+  const ativo = campoRFVisivel(document.activeElement);
+  el.textContent = ativo ? 'RF: campo selecionado. Pode bipar; se necessário, toque no campo novamente.' : 'RF: aguardando seleção do campo';
+  el.style.color = ativo ? '#006b39' : 'var(--sub)';
+}
+function desfocarColetor() {
+  const inp = document.activeElement;
+  if (inp && camposRF.has(inp.id)) inp.blur();
+  atualizarRF();
+}
 function focoColetor(id) {
   const inp = $(id);
-  if (!inp || !inp.getClientRects().length) return;
-  if (document.activeElement === inp && inp.inputMode !== 'none') inp.blur();
-  inp.inputMode = 'none';
-  inp.focus();
+  if (!campoRFVisivel(inp)) { atualizarRF(); return; }
+  // Executar no proprio clique, sem temporizador ou blur/refocus.
+  inp.inputMode = 'text';
+  if (document.activeElement !== inp) inp.focus();
+  atualizarRF();
 }
-function prepararCampoColetor(id) {
-  const inp = $(id);
-  const liberarTeclado = () => {
-    if (inp.inputMode === 'none' && document.activeElement === inp) inp.blur();
-    inp.inputMode = 'text';
-  };
-  inp.addEventListener('blur', () => { inp.inputMode = 'none'; });
-  // Antes do foco nativo do toque, informa ao navegador que o teclado é permitido.
-  inp.addEventListener('pointerdown', liberarTeclado);
-  if (!window.PointerEvent) inp.addEventListener('touchstart', liberarTeclado, { passive: true });
-  inp.addEventListener('click', () => {
-    liberarTeclado();
-    if (document.activeElement !== inp) inp.focus();
-  });
-}
-['#inputTote', '#inputQrFechar', '#inputQrDirecionar', '#inputToteSolta'].forEach(prepararCampoColetor);
+document.addEventListener('focusin', atualizarRF);
+document.addEventListener('focusout', () => queueMicrotask(atualizarRF));
 
 /* ---------- Gerador de QR Code (byte mode, ECC M, versões 1-3) ---------- */
 const QR = (() => {
@@ -1032,6 +1045,107 @@ const semMarcas = o => { const c = { ...o }; delete c.pendenteSync; delete c.qrC
 const palletNoBuffer = p => p.status === 'NO BUFFER';
 const palletPerdido = p => String(p.status || '').toUpperCase().includes('PERDIDO');
 
+
+/* ---------- Limpeza diária de registros encerrados ---------- */
+const CHAVE_LIMPEZA = 'meta:limpezaDiaria';
+let limpezaEmCurso = false;
+let avisoLimpeza = '';
+// Brasília atualmente usa UTC-03:00. O corte independe do fuso do aparelho.
+function corteLimpeza(agora = new Date()) {
+  const br = new Date(agora.getTime() - 3 * 3600000);
+  const corte = Date.UTC(br.getUTCFullYear(), br.getUTCMonth(), br.getUTCDate(), 23, 41) + 3 * 3600000;
+  return agora.getTime() >= corte ? corte : corte - 86400000;
+}
+function dataRegistroLimpeza(valor) {
+  if (typeof valor !== 'string') return NaN;
+  // ISO com fuso explícito ou data legada pt-BR (horário da operação).
+  if (/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/i.test(valor)) return Date.parse(valor);
+  const m = valor.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if (!m) return NaN;
+  const [,d,mes,ano,h,min,seg='0'] = m;
+  const iso = `${ano}-${mes.padStart(2,'0')}-${d.padStart(2,'0')}T${h.padStart(2,'0')}:${min}:${seg}-03:00`;
+  return Date.parse(iso);
+}
+function terminalLimpeza(item) {
+  const status = String(item?.status || '').toUpperCase();
+  return status === 'DIRECIONADO' || status === 'PERDIDO' || status === 'NÃO REGISTRADO / PERDIDO';
+}
+function planejarLimpeza(snapshot, corte, pendentes = []) {
+  const patch = {}, protegidos = new Set(pendentes.map(p => p.qrCode));
+  let pallets = 0, soltas = 0, qrs = 0, semData = 0;
+  for (const [k, item] of Object.entries(snapshot)) {
+    if (!item || typeof item !== 'object') continue;
+    if (k.startsWith('p:') && terminalLimpeza(item)) {
+      const qr = k.slice(2);
+      if (protegidos.has(qr)) continue;
+      const data = dataRegistroLimpeza(item.encerradoTs || item.atualizadoEm);
+      if (!Number.isFinite(data)) { semData++; continue; }
+      if (data >= corte) continue;
+      patch[k] = null; pallets++;
+      const q = snapshot['q:' + qr];
+      // Nunca apagar um QR disponível ou um QR de pallet ativo.
+      if (q && terminalLimpeza(q)) { patch['q:' + qr] = null; qrs++; }
+    } else if (k.startsWith('s:')) {
+      const data = dataRegistroLimpeza(item.ts || item.criadoEm);
+      if (!Number.isFinite(data)) { semData++; continue; }
+      if (data < corte) { patch[k] = null; soltas++; }
+    }
+  }
+  // QR encerrado sem pallet correspondente: só excluir com data de encerramento confiável.
+  for (const [k, q] of Object.entries(snapshot)) {
+    if (!k.startsWith('q:') || !terminalLimpeza(q) || k in patch) continue;
+    const qr = k.slice(2);
+    if (snapshot['p:' + qr] || protegidos.has(qr)) continue;
+    const data = dataRegistroLimpeza(q.encerradoTs || q.atualizadoEm);
+    if (!Number.isFinite(data)) { semData++; continue; }
+    if (data < corte) { patch[k] = null; qrs++; }
+  }
+  return { patch, pallets, soltas, qrs, semData };
+}
+function renderLimpeza() {
+  const registro = estado[CHAVE_LIMPEZA];
+  const el = $('#ultimaLimpeza');
+  if (!el) return;
+  el.textContent = registro?.executadoEm ? new Date(registro.executadoEm).toLocaleString('pt-BR', {timeZone:'America/Sao_Paulo'}) : 'Nenhuma limpeza registrada';
+  $('#statusLimpeza').textContent = avisoLimpeza || (registro ? `${registro.pallets || 0} pallet(s), ${registro.soltas || 0} tote(s) solta(s) e ${registro.qrs || 0} QR(s) excluídos no último ciclo.` : 'Aguardando sincronização com o Grid.');
+}
+async function executarLimpezaDiaria() {
+  if (limpezaEmCurso || salvando || !cfg.docId) return;
+  limpezaEmCurso = true;
+  salvando = true;
+  const doc = cfg.docId, api = cfg.api, path = BK();
+  try {
+    const corte = corteLimpeza();
+    const r = await gridApi(path);
+    if (cfg.docId !== doc || cfg.api !== api) return;
+    if (!r || !r.state || typeof r.state !== 'object' || Array.isArray(r.state)) throw new Error('Estado do Grid indisponível.');
+    const anterior = r.state[CHAVE_LIMPEZA];
+    const plano = planejarLimpeza(r.state, corte, palletsPendentesSync);
+    const mesmoCiclo = anterior?.corte === new Date(corte).toISOString();
+    // Reavaliar mesmo após a limpeza do dia: pendências antigas podem chegar depois.
+    if (mesmoCiclo && !Object.keys(plano.patch).length) {
+      avisoLimpeza = plano.semData ? `${plano.semData} registro(s) sem data confiável preservado(s).` : '';
+      return;
+    }
+    // Sem revisão não há exclusão: evita sobrescrever mudanças feitas por outro RF.
+    if (typeof r.updated_at !== 'string' || !r.updated_at) throw new Error('Grid não forneceu revisão para limpeza segura. Nenhum registro foi excluído.');
+    const soma = campo => (mesmoCiclo ? Number(anterior[campo]) || 0 : 0) + plano[campo];
+    const registro = { corte: new Date(corte).toISOString(), executadoEm: agoraISO(), pallets: soma('pallets'), soltas: soma('soltas'), qrs: soma('qrs') };
+    const patch = { ...plano.patch, [CHAVE_LIMPEZA]: registro };
+    const resposta = await gridApi(path, 'PATCH', { patch, if_updated_at: r.updated_at });
+    if (cfg.docId !== doc || cfg.api !== api) return;
+    if (resposta?.state) { estado = resposta.state; montarBancos(); }
+    else await lerEstado();
+    avisoLimpeza = plano.semData ? `${plano.semData} registro(s) sem data confiável preservado(s).` : '';
+  } catch (e) {
+    avisoLimpeza = e.status === 409 || e.status === 412 ? 'Dados alterados por outro aparelho; nova tentativa na próxima sincronização.' : 'Limpeza não confirmada: ' + e.message;
+  } finally {
+    limpezaEmCurso = false;
+    salvando = false;
+    renderLimpeza();
+  }
+}
+
 function montarBancos() {
   bancoQRs = doTipo('q:').map(q => ({ status: 'VAZIO', criadoEm: '', detalhe: '', etd: '', ...q, codigo: q.codigo || '' })).sort(porData);
   const doGrid = doTipo('p:').map(p => ({
@@ -1050,6 +1164,7 @@ function renderTudo() {
   renderSoltas();
   if ($('#consulta').classList.contains('ativa')) executarConsulta();
   renderTreinamento();
+  renderLimpeza();
 }
 
 async function sincronizarTudo(mostrarAviso = false) {
@@ -1076,6 +1191,7 @@ async function sincronizarTudo(mostrarAviso = false) {
       }
     } catch (e) { invalidarTreinamento(); }
     if (palletsPendentesSync.length > 0) await sincronizarPalletsPendentes(false);
+    await executarLimpezaDiaria();
     salvarLocal();
     renderTudo();
     if (mostrarAviso) msg('ok', 'Dados sincronizados com o Grid.');
@@ -1110,6 +1226,7 @@ async function gravarPalletNoGrid(item) {
   if (q) patch['q:' + item.qrCode] = {
     ...q,
     status: palletPerdido(item) ? 'PERDIDO' : item.status,
+    ...(item.encerradoTs ? { encerradoTs: item.encerradoTs } : {}),
     detalhe: palletPerdido(item) ? 'Não registrado / Perdido' : item.status === 'DIRECIONADO' ? `${item.destino} (ETD ${item.etd})` : `ETD ${item.etd} (${item.totes.length} totes)`
   };
   await gravar(patch);
@@ -1201,13 +1318,14 @@ function calcularProximoEtd() {
 
 /* ---------- Navegação ---------- */
 function abrirAba(aba) {
+  desfocarColetor();
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('ativo', x.dataset.aba === aba));
   document.querySelectorAll('.aba').forEach(s => s.classList.toggle('ativa', s.id === aba));
-  if (aba === 'operacao') { renderOperacao(); sincronizarPalletsPendentes(false); }
+  if (aba === 'operacao') { renderOperacao(); if (consolidacao.emBipagem) focoColetor('#inputTote'); sincronizarPalletsPendentes(false); }
   if (aba === 'direcionamento') { renderDestinos(); renderDirecionamento(); }
   if (aba === 'soltas') { renderSoltas(); focoColetor('#inputToteSolta'); }
   if (aba === 'qrcode') renderQRs();
-  if (aba === 'consulta') executarConsulta();
+  if (aba === 'consulta') { executarConsulta(); focoColetor('#inputConsulta'); }
   if (aba === 'config') preencherCfg();
   if (aba === 'treinamento') { renderTreinamento(); window.scrollTo(0, 0); }
 }
@@ -1282,7 +1400,8 @@ function removerTote(code) {
 }
 
 function cancelarConsolidacao() {
-  if (consolidacao.totes.length > 0 && !confirm('Descartar as totes bipadas neste horário?')) return;
+  if (consolidacao.totes.length > 0 && !confirm('Descartar as totes bipadas neste horário?')) { focoColetor('#inputTote'); return; }
+  desfocarColetor();
   consolidacao = { etd: null, emBipagem: false, totes: [] };
   salvarLocal();
   renderOperacao();
@@ -1293,6 +1412,7 @@ function abrirFechamento() {
     bip(false);
     return msg('erro', 'Bipe pelo menos uma caixa antes de fechar o pallet.');
   }
+  desfocarColetor();
   const misto = montagemMista();
   etdMistoConfirmado = null;
   $('#fechEtd').textContent = misto ? 'MISTO — confirme o horário' : consolidacao.etd;
@@ -1493,6 +1613,7 @@ function renderOperacao() {
     $('#etdProximasTotes').value = consolidacao.etdProximas || '';
     renderTotes();
   }
+  atualizarRF();
 }
 
 /* ---------- ABA 2: DIRECIONAMENTO ---------- */
@@ -1561,16 +1682,16 @@ async function confirmarDirecionamento() {
   try {
     if (pallet.pendenteSync) {
       const pend = palletsPendentesSync.find(p => p.qrCode === qr);
-      if (pend) Object.assign(pend, { status: 'DIRECIONADO', destino, atualizadoEm: agora });
+      if (pend) Object.assign(pend, { status: 'DIRECIONADO', destino, atualizadoEm: agora, encerradoTs: agoraISO() });
       montarBancos();
       salvarLocal();
     } else {
       await lerEstado();
       const atual = estado['p:' + qr];
       if (!atual) throw new Error(`QR ${qr} não encontrado no Grid.`);
-      const patch = { ['p:' + qr]: { ...atual, status: 'DIRECIONADO', destino, atualizadoEm: agora, operador: cfg.operador || atual.operador || '' } };
+      const patch = { ['p:' + qr]: { ...atual, status: 'DIRECIONADO', destino, atualizadoEm: agora, encerradoTs: agoraISO(), operador: cfg.operador || atual.operador || '' } };
       const q = estado['q:' + qr];
-      if (q) patch['q:' + qr] = { ...q, status: 'DIRECIONADO', detalhe: `${destino} (ETD ${atual.etd})` };
+      if (q) patch['q:' + qr] = { ...q, status: 'DIRECIONADO', encerradoTs: agoraISO(), detalhe: `${destino} (ETD ${atual.etd})` };
       await gravar(patch);
       gridConectado = true;
     }
@@ -1635,6 +1756,7 @@ function obterDestinoSoltaAtivo() {
 }
 
 $('#selectEtdSolta').addEventListener('change', () => focoColetor('#inputToteSolta'));
+$('#inputDestinoSoltaCustom').addEventListener('change', () => focoColetor('#inputToteSolta'));
 
 $('#inputToteSolta').addEventListener('keydown', async e => {
   if (e.key !== 'Enter') return;
@@ -1770,7 +1892,7 @@ async function marcarPerdido(qr) {
   if (!confirm(`Marcar o pallet ${qr} (ETD ${rotuloEtd(pallet)}, ${pallet.totes.length} tote(s)) como PERDIDO? Ele sairá do Buffer e suas totes ficarão livres para nova montagem.`)) return;
 
   const agora = agoraBR();
-  const ocorrencia = { status: 'NÃO REGISTRADO / PERDIDO', destino: 'NÃO REGISTRADO / PERDIDO', atualizadoEm: agora };
+  const ocorrencia = { status: 'NÃO REGISTRADO / PERDIDO', destino: 'NÃO REGISTRADO / PERDIDO', atualizadoEm: agora, encerradoTs: agoraISO() };
   salvando = true;
   try {
     // Preserva o pallet local e suas totes até o envio ao Grid.
@@ -1794,7 +1916,7 @@ async function marcarPerdido(qr) {
     }
     const q = estado['q:' + qr];
     const patch = { ['p:' + qr]: { ...atual, ...ocorrencia } };
-    if (q) patch['q:' + qr] = { ...q, status: 'PERDIDO', detalhe: 'Não registrado / Perdido' };
+    if (q) patch['q:' + qr] = { ...q, status: 'PERDIDO', encerradoTs: ocorrencia.encerradoTs, detalhe: 'Não registrado / Perdido' };
     await gravar(patch);
     gridConectado = true;
     atualizarPillSync();
@@ -1981,6 +2103,7 @@ $('#btnSalvarCfg').addEventListener('click', async () => {
 $('#btnSyncNow').addEventListener('click', () => sincronizarTudo(true));
 
 window.addEventListener('online', () => sincronizarTudo(false));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !salvando) sincronizarTudo(false); });
 
 // atualiza dados de outros aparelhos a cada 20 s
 setInterval(() => {
@@ -1999,6 +2122,7 @@ setInterval(calcularProximoEtd, 1000);
 renderOperacao();
 renderDirecionamento();
 renderTreinamento();
+renderLimpeza();
 sincronizarTudo(false).then(ok => {
   if (!ok) msg('erro', `Sem conexão com o Grid: ${ultimoErro ? ultimoErro.message : ''}. Veja a aba 6. Config.`);
 });
@@ -2168,7 +2292,7 @@ sincronizarTudo(false).then(ok => {
     const aba = document.querySelector('.aba.ativa');
     if (aba) {
       const campo = [...aba.querySelectorAll('#inputTote, #inputQrFechar, #inputQrDirecionar, #inputToteSolta')].find(el => el.getClientRects().length);
-      if (campo) focoColetor('#' + campo.id);
+      if (campo && (campo.id !== 'inputQrDirecionar' || destinoSel)) focoColetor('#' + campo.id);
     }
   });
   atualizar();
